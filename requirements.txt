@@ -1,0 +1,18 @@
+# NMT training notebook (small Transformer) + evaluation
+torch>=2.1
+sentencepiece
+sacrebleu>=2.0
+datasets
+matplotlib
+numpy
+
+# RQ3: LLM pivot chaining (rq3/llm_pivot_chaining.py)
+openai>=1.0
+python-dotenv
+unbabel-comet>=2.2     # COMET scores; pins numpy<2, so best kept in its own venv
+
+# RQ3: open-weight LLM scripts (rq3/*_logit_activation.py)
+transformers
+
+# running notebooks from VS Code / Jupyter
+ipykernel
