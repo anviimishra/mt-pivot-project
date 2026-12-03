@@ -6,6 +6,12 @@ datasets
 matplotlib
 numpy
 
+# RQ1: pivoting (rq1/plot_accuracy.py)
+pandas
+
+# RQ2: aspectual cues (rq2/aspect_cues.py)
+stanza
+
 # RQ3: LLM pivot chaining (rq3/llm_pivot_chaining.py)
 openai>=1.0
 python-dotenv
