@@ -1,15 +1,5 @@
-"""RQ2 step 3: auto-grade the tense with Stanza, then results per chain (yours + auto).
-
-    python rq2/grade_results.py
-
-Works before you grade (auto-grade only) and after (your grades, auto-grade, and how often you agree).
-Kept rate = kept / (kept + changed); '?' rows are left out.
-
-Auto-grade (tense only): Stanza finds the past verbs in each Spanish output
-(imperfecto = imp; indefinido or perfecto compuesto = pfv).
-  French has one past verb:  all Spanish past verbs same aspect -> kept if it matches, else changed;
-                             mixed or none -> ?
-  French has several:        at least as many Spanish verbs with that aspect -> kept; none -> changed; else ?
+"""
+Grade how tense is preserved. Uses Stanza to do this work.
 """
 import csv, math
 from collections import Counter, defaultdict
@@ -18,7 +8,7 @@ from pathlib import Path
 from generate_test_sentences import pipeline, parse, past_verbs
 
 OUT = Path(__file__).resolve().parents[1] / "outputs" / "rq2"
-CHAINS = ["fr > es", "fr > it > es", "fr > pl > es", "fr > el > es", "fr > de > es", "fr > en > es"]
+CHAINS = ["fr > es", "fr > it > es", "fr > pl > es", "fr > el > es", "fr > de > es", "fr > fi > es", "fr > en > es"]
 GROUPS = {"imperfect, no context": lambda r: r["aspect"] == "imp" and r["context"] == "n",
           "imperfect, context": lambda r: r["aspect"] == "imp" and r["context"] == "y",
           "imperfect, all": lambda r: r["aspect"] == "imp",

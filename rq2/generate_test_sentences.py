@@ -1,13 +1,6 @@
-"""This file generates the test sentances conatining imperfect and preterite from flores+
-
-Writes to outputs/rq2/aspect_verbs.csv: one row per French verb, with its aspect and what the French
-reference did.
-
-  aspect   imp = imperfecto (leía, era, estaba leyendo); pfv = pretérito indefinido (leyó, fue).
-           Pluperfect (había leído), present perfect (ha leído) and subjunctives are skipped.
-  French   imparfait = imp; passé composé / passé simple = pfv; plus-que-parfait skipped.
-  strict   one past verb in the French, one in the Spanish reference, same aspect (a sure match).
-
+"""
+This file generates the test sentances conatining imperfect and preterite from the flores+
+data.
 """
 import csv, sys, time
 from collections import Counter

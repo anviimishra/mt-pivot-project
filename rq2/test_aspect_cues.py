@@ -1,6 +1,6 @@
-"""Quick test of generate_test_sentences.py on sentences with known answers (no FLORES, about a minute).
-
-    python rq2/test_aspect_cues.py
+"""
+Quick test of generate_test_sentences.py on hand-made sentences with known answers and
+translations.
 """
 import sys
 from pathlib import Path
@@ -56,6 +56,7 @@ def main():
     total = len(FR_CASES) + len(ES_CASES)
     print(f"\n{total - fails}/{total} passed")
     sys.exit(1 if fails else 0)
+
 
 
 if __name__ == "__main__":

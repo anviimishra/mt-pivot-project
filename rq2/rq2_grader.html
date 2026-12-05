@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ2 Grader</title>
+<style>
+/* VOICE: quiet, fast, a marking desk. IDEA: an exam script on a desk, one item at a time.
+   PICTURE: the output sentence itself, large. COLOUR: paper white, ink, green kept / amber changed / grey ?.
+   TYPE: system sans, output in a larger serif-free size. LAYOUT: one column, grade bar under the sentences. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#16171a);--card:light-dark(#fff,#202226);--ink:light-dark(#1b1c1f,#ececea);
+--mut:light-dark(#6b6a64,#a3a29c);--line:light-dark(#e2e0d9,#33353a);--kept:#1f8a4c;--chg:#c77700;--unk:#7a7a80;--acc:light-dark(#2a5bd7,#7aa2ff);
+--mark:light-dark(#ffe58a,#6b5a12);--diff:light-dark(#fde2d6,#5a2e22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
+h1{font-size:18px;margin:0;font-weight:700}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.btn:hover{border-color:var(--mut)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#status{font-size:13px;color:var(--mut)}
+.bar{height:4px;background:var(--line);width:100%}.bar i{display:block;height:100%;background:var(--kept);width:0;transition:width .2s}
+</style>
+<header>
+  <h1>RQ2 grader</h1>
+  <button class="btn pri" id="open">Open grading_sheet.csv</button>
+  <input type="file" id="file" accept=".csv,text/csv" hidden>
+  <button class="btn" id="save" disabled>Save</button>
+  <label style="font-size:14px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="auto" checked> autosave</label>
+  <span class="sp"></span>
+  <span id="status">No file loaded</span>
+</header>
+<div class="bar"><i id="prog"></i></div>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 0}main+main{padding-bottom:60px}
+#empty{border:2px dashed var(--line);border-radius:14px;padding:48px 24px;text-align:center;color:var(--mut)}
+#empty.over{border-color:var(--acc);color:var(--ink)}
+#restore{display:none;background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:12px 16px;margin-bottom:14px;gap:12px;align-items:center;flex-wrap:wrap}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--mut)}
+.nav input[type=number]{width:90px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.lab{font-size:13px;color:var(--mut);margin-bottom:4px;display:flex;gap:8px;flex-wrap:wrap}
+.txt{font-size:18px;line-height:1.6}
+.out{border:2px solid var(--acc)}.out .txt{font-size:22px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px;font-weight:600}
+.d{background:var(--diff);border-radius:3px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:13px;color:var(--ink)}
+</style>
+<main>
+  <div id="empty">Drop <b>outputs/rq2/grading_sheet.csv</b> here, or press <b>Open</b>.<br>
+    <span style="font-size:14px">Nothing leaves your computer: the file is read and saved by your browser.</span></div>
+  <div id="restore"><span id="restoreMsg"></span><button class="btn pri" id="restoreYes">Restore</button><button class="btn" id="restoreNo">Ignore</button></div>
+
+  <section id="ui" hidden>
+    <div class="nav">
+      <button class="btn" id="prev" title="← key">← Prev</button>
+      <button class="btn" id="next" title="→ key">Next →</button>
+      <button class="btn" id="jumpU" title="G key">Next ungraded (G)</button>
+      <span>Row <input type="number" id="jump" min="1"> of <b id="total"></b></span>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="onlyU"> skip graded rows</label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="diffOn" checked> highlight words that differ from the reference</label>
+    </div>
+
+    <div class="card"><div class="lab">Input · French source <span class="chip" id="verb"></span> <span id="itemId"></span></div><div class="txt" id="src"></div></div>
+    <div class="card"><div class="lab">Expected · Spanish FLORES+ reference</div><div class="txt" id="ref"></div></div>
+    <div class="card out"><div class="lab">Output · Spanish translation to grade</div><div class="txt" id="out"></div></div>
+  </section>
+</main>
+
+<style>
+.grade{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.g{min-width:120px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.g kbd,.b kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;color:var(--mut)}
+.g.on[data-t=kept]{background:var(--kept);border-color:var(--kept);color:#fff}
+.g.on[data-t=changed]{background:var(--chg);border-color:var(--chg);color:#fff}
+.g.on[data-t="?"]{background:var(--unk);border-color:var(--unk);color:#fff}
+.b{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:0 12px}
+.b.on{background:var(--chg);border-color:var(--chg);color:#fff}
+.on kbd{color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+#becameRow{opacity:.35;pointer-events:none}#becameRow.live{opacity:1;pointer-events:auto}
+#becameRow.wait{outline:2px dashed var(--chg);outline-offset:6px;border-radius:8px}
+#notes{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+details{font-size:14px;color:var(--mut)}details ul{margin:6px 0;padding-left:20px}
+.keys{font-size:13px;color:var(--mut)}
+</style>
+<main style="padding-top:0">
+  <section id="gradeBox" class="grade" hidden>
+    <div class="row">
+      <button class="g" data-t="kept">Kept<kbd>K</kbd></button>
+      <button class="g" data-t="changed">Changed<kbd>C</kbd></button>
+      <button class="g" data-t="?">Can't judge<kbd>?</kbd></button>
+      <button class="b" id="clear">Clear<kbd>⌫</kbd></button>
+    </div>
+    <div class="row" id="becameRow"><span style="font-size:14px;color:var(--mut)">Became:</span></div>
+    <div class="row"><input id="notes" placeholder="Notes (N to type, Enter to finish)"></div>
+    <details><summary>Grading rules</summary><ul>
+      <li><b>Kept</b>: imparfait → imperfecto; passé composé / passé simple → indefinido <i>or</i> perfecto compuesto (<i>leyó</i> or <i>ha leído</i>).</li>
+      <li><b>Changed</b>: the event is still a verb, but in another tense. Then pick what it became.</li>
+      <li><b>Can't judge (?)</b>: the verb is missing or mistranslated.</li>
+      <li>Don't open <code>grading_key.csv</code> until you're done.</li></ul></details>
+    <p class="keys">Keys: K kept · C changed, then 1–7 for what it became · ? or U can't judge · ←/→ move · G next ungraded · N notes · Backspace clear · S save</p>
+  </section>
+</main>
+
+<script>
+{
+const BECAME=[["indef","indefinido"],["pc","perfecto compuesto"],["imp","imperfecto"],["pres","presente"],["plusc","pluscuamperfecto"],["cond","condicional"],["other","other"]];
+const $=id=>document.getElementById(id);
+let rows=[],cols=[],i=0,handle=null,fname="grading_sheet.csv",waitBecame=false,saveT=null,dirty=false,pending=null;
+let C={};  // column names in this file
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function parseCSV(t){
+  t=t.replace(/^﻿/,"");const out=[];let row=[],f="",q=false;
+  for(let k=0;k<t.length;k++){const ch=t[k];
+    if(q){if(ch=='"'){if(t[k+1]=='"'){f+='"';k++}else q=false}else f+=ch}
+    else if(ch=='"')q=true;
+    else if(ch==","){row.push(f);f=""}
+    else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[k+1]=="\n")k++;row.push(f);f="";if(row.length>1||row[0]!=="")out.push(row);row=[]}
+    else f+=ch}
+  if(f!==""||row.length){row.push(f);out.push(row)}
+  return out}
+const cell=v=>{v=String(v??"");return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCSV=()=>"﻿"+[cols,...rows.map(r=>cols.map(c=>r[c]))].map(r=>r.map(cell).join(",")).join("\r\n")+"\r\n";
+
+const pick=(...n)=>n.find(x=>cols.includes(x));
+function load(text,name){
+  const a=parseCSV(text);if(!a.length)return fail("That file is empty.");
+  cols=a[0].map(s=>s.trim());
+  C={src:pick("source_fr","source_es"),ref:pick("reference_es","reference_fr"),out:pick("translation_es","translation_fr"),verb:pick("verb"),item:pick("item")};
+  if(!C.out)return fail("No translation_es column. Columns found: "+cols.join(", "));
+  for(const c of ["tense","became","notes"])if(!cols.includes(c))cols.push(c);
+  rows=a.slice(1).map(r=>Object.fromEntries(cols.map((c,k)=>[c,r[k]??""])));
+  fname=name||fname;$("empty").hidden=true;$("ui").hidden=false;$("gradeBox").hidden=false;$("save").disabled=false;
+  $("total").textContent=rows.length;$("jump").max=rows.length;
+  checkBackup();i=Math.max(0,rows.findIndex(r=>!r.tense.trim()));if(i<0)i=0;render()}
+function fail(m){$("status").textContent=m;$("empty").innerHTML=esc(m)}
+
+// browser backup, so a closed tab loses nothing
+const bkey=()=>"rq2grader:"+fname+":"+rows.length;
+function backup(){try{localStorage.setItem(bkey(),JSON.stringify(rows.map(r=>[r.tense,r.became,r.notes])))}catch(e){}}
+function checkBackup(){let b;try{b=JSON.parse(localStorage.getItem(bkey())||"null")}catch(e){}
+  if(!b||b.length!==rows.length)return;
+  const nb=b.filter(x=>x[0]).length,nf=rows.filter(r=>r.tense.trim()).length;
+  if(nb>nf){pending=b;$("restoreMsg").textContent=`This browser has ${nb} grades saved for this sheet; the file has ${nf}.`;$("restore").style.display="flex"}}
+$("restoreYes").onclick=()=>{pending.forEach((x,k)=>{rows[k].tense=x[0];rows[k].became=x[1];rows[k].notes=x[2]});pending=null;$("restore").style.display="none";changed();render()};
+$("restoreNo").onclick=()=>{pending=null;$("restore").style.display="none"};
+
+// open: Chrome/Edge keep a handle so Save writes straight back to the file; other browsers download a copy
+$("open").onclick=async()=>{
+  if(window.showOpenFilePicker){try{
+    const [h]=await showOpenFilePicker({types:[{description:"CSV",accept:{"text/csv":[".csv"]}}]});
+    const f=await h.getFile();load(await f.text(),f.name);
+    try{handle=(await h.requestPermission({mode:"readwrite"}))==="granted"?h:null}catch(e){handle=null}
+    status()}catch(e){if(e.name!=="AbortError")$("file").click()}}
+  else $("file").click()};
+$("file").onchange=async e=>{const f=e.target.files[0];if(f){handle=null;load(await f.text(),f.name);status()}};
+const drop=$("empty");
+addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over")});
+addEventListener("dragleave",()=>drop.classList.remove("over"));
+addEventListener("drop",async e=>{e.preventDefault();drop.classList.remove("over");const f=e.dataTransfer.files[0];if(f){handle=null;load(await f.text(),f.name);status()}});
+
+async function save(manual){
+  if(!rows.length)return;
+  if(handle){try{const w=await handle.createWritable();await w.write(toCSV());await w.close();dirty=false;status("Saved to "+fname);return}
+    catch(e){status("Couldn't write the file ("+e.name+"). Is it open in Excel?");if(!manual)return}}
+  if(manual){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([toCSV()],{type:"text/csv"}));a.download=fname;a.click();dirty=false;status("Downloaded "+fname+": replace the old file in outputs/rq2/")}}
+$("save").onclick=()=>save(true);
+function changed(){dirty=true;backup();status();if(handle&&$("auto").checked){clearTimeout(saveT);saveT=setTimeout(()=>save(false),500)}}
+function status(m){const n=rows.filter(r=>r.tense.trim()).length;
+  $("prog").style.width=(rows.length?100*n/rows.length:0)+"%";
+  $("status").textContent=m||`${n} / ${rows.length} graded · ${handle?(dirty?"unsaved":"saved to "+fname):"Save downloads a copy"}`}
+addEventListener("beforeunload",e=>{if(dirty&&!handle){e.preventDefault();e.returnValue=""}});
+
+// word diff (LCS) between reference and output, punctuation and case ignored
+const norm=w=>w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+function diff(a,b){const A=a.split(/(\s+)/),B=b.split(/(\s+)/),wa=A.filter((x,k)=>k%2==0),wb=B.filter((x,k)=>k%2==0);
+  const n=wa.length,m=wb.length,L=Array.from({length:n+1},()=>new Int16Array(m+1));
+  for(let x=n-1;x>=0;x--)for(let y=m-1;y>=0;y--)L[x][y]=norm(wa[x])&&norm(wa[x])===norm(wb[y])?L[x+1][y+1]+1:Math.max(L[x+1][y],L[x][y+1]);
+  const ma=new Array(n).fill(false),mb=new Array(m).fill(false);let x=0,y=0;
+  while(x<n&&y<m){if(norm(wa[x])&&norm(wa[x])===norm(wb[y])){ma[x]=mb[y]=true;x++;y++}else if(L[x+1][y]>=L[x][y+1])x++;else y++}
+  const draw=(T,mk)=>T.map((t,k)=>k%2?t:(mk[k/2]||!norm(t)?esc(t):`<span class="d">${esc(t)}</span>`)).join("");
+  return [draw(A,ma),draw(B,mb)]}
+
+function render(){if(!rows.length)return;const r=rows[i];
+  $("jump").value=i+1;$("itemId").textContent=C.item?"item "+r[C.item]:"";
+  $("verb").textContent="verb: "+(C.verb?r[C.verb]:"—");
+  $("src").innerHTML=esc(C.src?r[C.src]:"").replace(/\[\[(.+?)\]\]/g,"<mark>$1</mark>");
+  const ref=C.ref?r[C.ref]:"",out=r[C.out];
+  if($("diffOn").checked&&ref){const [a,b]=diff(ref,out);$("ref").innerHTML=a;$("out").innerHTML=b}
+  else{$("ref").textContent=ref;$("out").textContent=out}
+  const t=r.tense.trim().toLowerCase(),tn=t=="k"?"kept":t=="c"?"changed":t;
+  document.querySelectorAll(".g").forEach(b=>b.classList.toggle("on",b.dataset.t===tn));
+  $("becameRow").classList.toggle("live",tn==="changed");$("becameRow").classList.toggle("wait",waitBecame);
+  document.querySelectorAll("#becameRow .b").forEach(b=>b.classList.toggle("on",b.dataset.v===r.became.trim().toLowerCase()));
+  $("notes").value=r.notes;status()}
+
+$("becameRow").insertAdjacentHTML("beforeend",BECAME.map(([v,l],k)=>`<button class="b" data-v="${v}" title="${l}">${v}<kbd>${k+1}</kbd></button>`).join(""));
+
+const ungraded=k=>!rows[k].tense.trim();
+function go(d){if(!rows.length)return;waitBecame=false;let k=i;
+  do{k+=d}while($("onlyU").checked&&k>=0&&k<rows.length&&!ungraded(k));
+  if(k>=0&&k<rows.length)i=k;render()}
+function nextUngraded(){for(let s=1;s<=rows.length;s++){const k=(i+s)%rows.length;if(ungraded(k)){i=k;waitBecame=false;return render()}}status("Every row is graded. Press S to save.")}
+function setTense(t){const r=rows[i];r.tense=t;if(t!=="changed")r.became="";changed();
+  if(t==="changed"){waitBecame=true;render()}else{waitBecame=false;go(1)}}
+function setBecame(v){const r=rows[i];r.tense="changed";r.became=v;waitBecame=false;changed();go(1)}
+function clear(){const r=rows[i];r.tense="";r.became="";waitBecame=false;changed();render()}
+
+document.querySelectorAll(".g").forEach(b=>b.onclick=()=>setTense(b.dataset.t));
+$("becameRow").onclick=e=>{const b=e.target.closest(".b");if(b)setBecame(b.dataset.v)};
+$("clear").onclick=clear;$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("jumpU").onclick=nextUngraded;
+$("jump").onchange=e=>{const k=+e.target.value-1;if(k>=0&&k<rows.length){i=k;waitBecame=false;render()}};
+$("diffOn").onchange=render;
+$("notes").oninput=e=>{rows[i].notes=e.target.value;changed()};
+$("notes").onkeydown=e=>{if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();e.target.blur()}};
+
+addEventListener("keydown",e=>{
+  if(!rows.length||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!=="checkbox")return;
+  const k=e.key;
+  if(waitBecame&&/^[1-7]$/.test(k))return setBecame(BECAME[+k-1][0]);
+  if(/^[1-7]$/.test(k)&&rows[i].tense==="changed")return setBecame(BECAME[+k-1][0]);
+  const map={k:()=>setTense("kept"),c:()=>setTense("changed"),"?":()=>setTense("?"),u:()=>setTense("?"),"/":()=>setTense("?"),
+    ArrowRight:()=>go(1),ArrowLeft:()=>go(-1),g:nextUngraded,Backspace:clear,s:()=>save(true),
+    n:()=>{e.preventDefault();$("notes").focus()},Escape:()=>{waitBecame=false;render()}};
+  const f=map[k.length===1?k.toLowerCase():k];if(f){e.preventDefault();f()}});
+}
+</script>
+</body>
+</html>

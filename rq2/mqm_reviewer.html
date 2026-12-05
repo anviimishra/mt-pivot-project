@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RQ2 MQM Reviewer</title>
+<style>
+/* VOICE: quiet marking desk, same as the RQ2 tense grader. IDEA: a proof sheet with errors marked in the margin.
+   PICTURE: the output sentence, large, with error spans underlined by severity. COLOUR: paper, ink; red major, amber minor, grey punctuation.
+   TYPE: system sans. LAYOUT: one column; sentences, then the error list, then keys. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#16171a);--card:light-dark(#fff,#202226);--ink:light-dark(#1b1c1f,#ececea);
+--mut:light-dark(#6b6a64,#a3a29c);--line:light-dark(#e2e0d9,#33353a);--acc:light-dark(#2a5bd7,#7aa2ff);--ok:#1f8a4c;
+--maj:#c8352b;--min:#c77700;--pun:#7a7a80;--neu:#3d8fb0;--mark:light-dark(#ffe58a,#6b5a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
+h1{font-size:18px;margin:0}.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.btn:hover{border-color:var(--mut)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#status{font-size:13px;color:var(--mut)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+</style>
+<header>
+  <h1>RQ2 MQM reviewer</h1>
+  <button class="btn pri" id="open">Open CSV</button>
+  <input type="file" id="file" accept=".csv,text/csv" hidden>
+  <button class="btn" id="save" disabled>Save</button>
+  <label style="font-size:14px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="auto" checked> autosave</label>
+  <span class="sp"></span><span id="status">No file loaded</span>
+</header>
+<div class="bar"><i id="prog"></i></div>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:20px max(4vw,16px) 0}
+#empty{border:2px dashed var(--line);border-radius:14px;padding:48px 24px;text-align:center;color:var(--mut)}
+#empty.over{border-color:var(--acc);color:var(--ink)}
+.banner{display:none;background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:12px 16px;margin-bottom:14px;gap:12px;align-items:center;flex-wrap:wrap}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--mut)}
+.nav input[type=number],.nav select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.nav input[type=number]{width:90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.lab{font-size:13px;color:var(--mut);margin-bottom:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.txt{font-size:18px;line-height:1.65}
+.out{border:2px solid var(--acc)}.out .txt{font-size:22px}
+.src mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px;font-weight:600}
+.e{background:none;color:inherit;border-bottom:3px solid;padding-bottom:1px;cursor:pointer}
+.e.Major{border-color:var(--maj)}.e.Minor{border-color:var(--min)}.e.pun{border-color:var(--pun)}.e.Neutral{border-color:var(--neu)}
+.e.act{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:13px;color:var(--ink)}
+.chip.chk{border-color:var(--min);color:var(--min)}.chip.done{border-color:var(--ok);color:var(--ok)}
+</style>
+<main>
+  <div id="empty">Drop <b>mqm_blind_items_0-39.csv</b> or <b>mqm_review_items_40-367.csv</b> here, or press <b>Open CSV</b>.<br>
+    <span style="font-size:14px">Nothing leaves your computer: your browser reads and saves the file.</span></div>
+  <div class="banner" id="restore"><span id="restoreMsg"></span><button class="btn pri" id="restoreYes">Restore</button><button class="btn" id="restoreNo">Ignore</button></div>
+  <section id="ui" hidden>
+    <div class="nav">
+      <button class="btn" id="prev">← Prev</button><button class="btn" id="next">Next →</button>
+      <button class="btn" id="jumpU">Next unreviewed (G)</button>
+      <span>Row <input type="number" id="jump" min="1"> of <b id="total"></b></span>
+      <select id="filter" aria-label="Which rows to step through"><option value="all">step through all rows</option><option value="un">only unreviewed</option><option value="chk">only check_first</option></select>
+      <label id="hideWrap" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="hideFirst" checked> read before revealing the first pass</label>
+    </div>
+    <div class="card src"><div class="lab">Input · French source <span class="chip" id="verb"></span><span id="itemId"></span><span class="chip chk" id="chk" hidden>check first</span><span class="chip done" id="done" hidden>reviewed</span></div><div class="txt" id="src"></div></div>
+    <div class="card"><div class="lab">Reference · Spanish FLORES+ (an aid only; judge against the source)</div><div class="txt" id="ref"></div></div>
+    <div class="card out"><div class="lab">Output · Spanish translation · select words here, then press 1–8 to add an error</div><div class="txt" id="out"></div></div>
+  </section>
+</main>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.score b{font-size:32px;line-height:1}.score span{font-size:14px;color:var(--mut)}
+#hidden{border:1px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--mut);margin-bottom:10px}
+.err{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.6fr) 40px;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer}
+.err.act{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.err select,.err input{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
+.err .n{font-weight:700;color:var(--mut);text-align:center}
+.err .note{grid-column:2/-1;font-size:13px;color:var(--mut);margin-top:-2px}
+.err .x{min-height:36px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer}
+.sevb{border-left:4px solid var(--line)}.sevb.Major{border-left-color:var(--maj)}.sevb.Minor{border-left-color:var(--min)}.sevb.pun{border-left-color:var(--pun)}.sevb.Neutral{border-left-color:var(--neu)}
+.adds{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.adds button{min-height:38px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 10px;cursor:pointer;font-size:14px}
+.adds kbd,.keys kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mut)}
+.nt{background:var(--maj)!important;color:#fff;border-color:var(--maj)!important}
+#notes{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.keys{font-size:13px;color:var(--mut)}details{font-size:14px;color:var(--mut)}details table{border-collapse:collapse;margin-top:6px}details td{padding:2px 10px 2px 0;vertical-align:top}
+@media(max-width:640px){.err{grid-template-columns:24px minmax(0,1fr) 40px}.err .span,.err .sev{grid-column:2/3}}
+</style>
+<main style="padding-top:0;padding-bottom:60px">
+  <section id="box" class="panel" hidden>
+    <div class="score"><b id="score">0</b><span id="scoreNote">MQM penalty · 0 = no errors, higher = worse</span></div>
+    <div id="hidden">First pass hidden so you read the sentence fresh. Press <b>R</b> or <button class="btn" id="reveal">Reveal</button></div>
+    <div id="errs"></div>
+    <div class="adds" id="adds"></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn" id="ntBtn">Non-translation (25) <kbd>X</kbd></button>
+      <button class="btn pri" id="doneBtn">Mark reviewed, next <kbd style="color:#fff;border-color:#fff8">Enter</kbd></button>
+    </div>
+    <input id="notes" placeholder="Your notes for this row (T to type, Enter to finish)">
+    <details style="margin-top:10px"><summary>Your scheme</summary><table>
+      <tr><td><b>Accuracy</b></td><td>1 Mistranslation · 2 Omission · 3 Addition · 4 Untranslated</td></tr>
+      <tr><td><b>Fluency</b></td><td>5 Grammar · 6 Spelling / punctuation</td></tr>
+      <tr><td><b>Terminology</b></td><td>7 Incorrect terminology · 8 Inconsistent terminology</td></tr>
+      <tr><td><b>Severity</b></td><td>Neutral 0 · Minor 1 · Major 5 · Minor punctuation error 0.1 · Non-translation 25 (replaces all)</td></tr>
+      <tr><td><b>Agreed rules</b></td><td>Tense change = Mistranslation, Minor unless meaning clearly changes · grammar Major only if meaning is blocked or changed · 0.1 for trivial slips · judge against the source · inconsistent terminology only within the sentence</td></tr></table></details>
+    <p class="keys">Keys: select words in the output, then <kbd>1</kbd>–<kbd>8</kbd> add an error · on the active error: <kbd>N</kbd> neutral, <kbd>M</kbd> minor, <kbd>J</kbd> major, <kbd>P</kbd> punctuation 0.1, <kbd>Backspace</kbd> delete, <kbd>↑</kbd>/<kbd>↓</kbd> change active · <kbd>X</kbd> non-translation · <kbd>R</kbd> reveal · <kbd>Enter</kbd> reviewed + next · <kbd>←</kbd>/<kbd>→</kbd> move · <kbd>G</kbd> next unreviewed · <kbd>T</kbd> notes · <kbd>S</kbd> save</p>
+  </section>
+</main>
+
+<script>
+{
+const SUBS=[["Mistranslation","Accuracy"],["Omission","Accuracy"],["Addition","Accuracy"],["Untranslated","Accuracy"],
+  ["Grammar","Fluency"],["Spelling / punctuation","Fluency"],["Incorrect terminology","Terminology"],["Inconsistent terminology","Terminology"]];
+const CAT=Object.fromEntries(SUBS);
+const SEV={"Neutral":0,"Minor":1,"Major":5,"Minor punctuation error":0.1};
+const SEVCLS={"Neutral":"Neutral","Minor":"Minor","Major":"Major","Minor punctuation error":"pun"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let rows=[],cols=[],i=0,act=-1,handle=null,fname="mqm.csv",dirty=false,saveT=null,pending=null,revealed=false,lastSel="",hasFirst=false;
+
+function parseCSV(t){t=t.replace(/^﻿/,"");const out=[];let row=[],f="",q=false;
+  for(let k=0;k<t.length;k++){const ch=t[k];
+    if(q){if(ch=='"'){if(t[k+1]=='"'){f+='"';k++}else q=false}else f+=ch}
+    else if(ch=='"')q=true;else if(ch==","){row.push(f);f=""}
+    else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[k+1]=="\n")k++;row.push(f);f="";if(row.length>1||row[0]!=="")out.push(row);row=[]}
+    else f+=ch}
+  if(f!==""||row.length){row.push(f);out.push(row)}return out}
+const cell=v=>{v=String(v??"");return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+
+// ---------- load: CSV row -> {raw, errs:[{sub,sev,span,note}], nt, reviewed}
+function load(text,name){
+  const a=parseCSV(text);if(!a.length)return fail("That file is empty.");
+  cols=a[0].map(s=>s.trim());
+  if(!cols.includes("translation_es"))return fail("No translation_es column. Columns found: "+cols.join(", "));
+  hasFirst=cols.includes("claude_notes");
+  rows=a.slice(1).map(v=>{const raw=Object.fromEntries(cols.map((c,k)=>[c,v[k]??""]));
+    const notes={};String(raw.claude_notes||"").split(/(?:^| \| )(?=\d+: )/).forEach(p=>{const m=p.match(/^(\d+): ([\s\S]*)$/);if(m)notes[+m[1]]=m[2]});
+    const errs=[];let nt=false;
+    for(let j=1;cols.includes(`error${j}_category`);j++){
+      const c=raw[`error${j}_category`],s=raw[`error${j}_subcategory`],v=raw[`error${j}_severity`];
+      if(c==="Non-translation"||v==="Non-translation"){nt=true;continue}
+      if(s)errs.push({sub:s,sev:v||"Minor",span:raw[`error${j}_span`]||"",note:notes[errs.length+1]||""})}
+    return {raw,errs,nt,reviewed:/^(yes|y|1|true)$/i.test(raw.reviewed||"")}});
+  fname=name||fname;$("empty").hidden=true;$("ui").hidden=false;$("box").hidden=false;$("save").disabled=false;
+  $("hideWrap").style.display=hasFirst?"flex":"none";
+  $("total").textContent=rows.length;checkBackup();
+  i=Math.max(0,rows.findIndex(r=>!r.reviewed));go0()}
+function fail(m){$("status").textContent=m;$("empty").textContent=m}
+
+// ---------- save: rows -> CSV in the same layout (error slots grow if needed)
+function toCSV(){
+  const n=Math.max(1,...rows.map(r=>r.nt?1:r.errs.length),...[0].concat(cols.filter(c=>/^error\d+_category$/.test(c)).map(c=>+c.match(/\d+/)[0])));
+  const errCols=[];for(let j=1;j<=n;j++)errCols.push(`error${j}_category`,`error${j}_subcategory`,`error${j}_severity`,`error${j}_span`);
+  const first=cols.findIndex(c=>/^error\d+_/.test(c));let base=cols.filter(c=>!/^error\d+_/.test(c));
+  for(const c of ["mqm_score","reviewed","notes"])if(!base.includes(c))base.push(c);
+  const at=first<0?base.length:first;const hdr=[...base.slice(0,at),...errCols,...base.slice(at)];
+  const lines=[hdr.map(cell).join(",")];
+  for(const r of rows){const o={...r.raw};errCols.forEach(c=>o[c]="");
+    if(r.nt){o.error1_category="Non-translation";o.error1_severity="Non-translation"}
+    else r.errs.forEach((e,k)=>{o[`error${k+1}_category`]=CAT[e.sub]||"";o[`error${k+1}_subcategory`]=e.sub;o[`error${k+1}_severity`]=e.sev;o[`error${k+1}_span`]=e.span});
+    const sc=score(r);o.mqm_score=sc===null?"":sc;o.reviewed=r.reviewed?"yes":"";
+    if(hasFirst)o.claude_notes=r.nt?"Non-translation (replaces all individual annotations)":r.errs.map((e,k)=>e.note?`${k+1}: ${e.note}`:"").filter(Boolean).join(" | ");
+    lines.push(hdr.map(c=>cell(o[c])).join(","))}
+  return "﻿"+lines.join("\r\n")+"\r\n"}
+function score(r){if(r.nt)return 25;if(!r.errs.length&&!r.reviewed&&!hasFirst)return null;
+  return Math.round(r.errs.reduce((s,e)=>s+(SEV[e.sev]??0),0)*10)/10}
+
+const bkey=()=>"rq2mqm:"+fname+":"+rows.length;
+function backup(){try{localStorage.setItem(bkey(),JSON.stringify(rows.map(r=>({errs:r.errs,nt:r.nt,reviewed:r.reviewed,notes:r.raw.notes||""}))))}catch(e){}}
+function checkBackup(){let b;try{b=JSON.parse(localStorage.getItem(bkey())||"null")}catch(e){}
+  if(!b||b.length!==rows.length)return;const nb=b.filter(x=>x.reviewed).length,nf=rows.filter(r=>r.reviewed).length;
+  if(nb>nf){pending=b;$("restoreMsg").textContent=`This browser has ${nb} reviewed rows saved for this file; the file has ${nf}.`;$("restore").style.display="flex"}}
+$("restoreYes").onclick=()=>{pending.forEach((x,k)=>{Object.assign(rows[k],{errs:x.errs,nt:x.nt,reviewed:x.reviewed});rows[k].raw.notes=x.notes});pending=null;$("restore").style.display="none";changed();render()};
+$("restoreNo").onclick=()=>{pending=null;$("restore").style.display="none"};
+
+$("open").onclick=async()=>{
+  if(window.showOpenFilePicker){try{const [h]=await showOpenFilePicker({types:[{description:"CSV",accept:{"text/csv":[".csv"]}}]});
+    const f=await h.getFile();load(await f.text(),f.name);
+    try{handle=(await h.requestPermission({mode:"readwrite"}))==="granted"?h:null}catch(e){handle=null}status()}
+    catch(e){if(e.name!=="AbortError")$("file").click()}}else $("file").click()};
+$("file").onchange=async e=>{const f=e.target.files[0];if(f){handle=null;load(await f.text(),f.name);status()}};
+addEventListener("dragover",e=>{e.preventDefault();$("empty").classList.add("over")});
+addEventListener("dragleave",()=>$("empty").classList.remove("over"));
+addEventListener("drop",async e=>{e.preventDefault();$("empty").classList.remove("over");const f=e.dataTransfer.files[0];if(f){handle=null;load(await f.text(),f.name);status()}});
+async function save(manual){if(!rows.length)return;
+  if(handle){try{const w=await handle.createWritable();await w.write(toCSV());await w.close();dirty=false;status("Saved to "+fname);return}
+    catch(e){status("Couldn't write the file ("+e.name+"). Is it open in Excel?");if(!manual)return}}
+  if(manual){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([toCSV()],{type:"text/csv"}));a.download=fname;a.click();dirty=false;status("Downloaded "+fname)}}
+$("save").onclick=()=>save(true);
+function changed(){dirty=true;backup();status();if(handle&&$("auto").checked){clearTimeout(saveT);saveT=setTimeout(()=>save(false),500)}}
+function status(m){const n=rows.filter(r=>r.reviewed).length,c=rows.filter(r=>/yes/i.test(r.raw.check_first||"")&&!r.reviewed).length;
+  $("prog").style.width=(rows.length?100*n/rows.length:0)+"%";
+  $("status").textContent=m||`${n} / ${rows.length} reviewed${hasFirst?` · ${c} check_first left`:""} · ${handle?(dirty?"unsaved":"saved to "+fname):"Save downloads a copy"}`}
+addEventListener("beforeunload",e=>{if(dirty&&!handle){e.preventDefault();e.returnValue=""}});
+
+// ---------- render
+function hl(out,errs){ // underline each error span (first match, no overlaps)
+  const rs=[];errs.forEach((e,k)=>{if(!e.span)return;let p=out.indexOf(e.span);
+    while(p>=0&&rs.some(r=>p<r.b&&p+e.span.length>r.a))p=out.indexOf(e.span,p+1);
+    if(p>=0)rs.push({a:p,b:p+e.span.length,k,cls:SEVCLS[e.sev]||"Minor"})});
+  rs.sort((x,y)=>x.a-y.a);let h="",at=0;
+  for(const r of rs){h+=esc(out.slice(at,r.a))+`<span class="e ${r.cls}${r.k===act?" act":""}" data-k="${r.k}">${esc(out.slice(r.a,r.b))}</span>`;at=r.b}
+  return h+esc(out.slice(at))}
+function render(){if(!rows.length)return;const r=rows[i],raw=r.raw;
+  const show=!hasFirst||!$("hideFirst").checked||revealed||r.reviewed;
+  $("jump").value=i+1;$("itemId").textContent=raw.item!==undefined?"item "+raw.item:"";
+  $("verb").textContent="verb: "+(raw.verb||"—");$("chk").hidden=!/yes/i.test(raw.check_first||"");$("done").hidden=!r.reviewed;
+  $("src").innerHTML=esc(raw.source_fr||raw.source||"").replace(/\[\[(.+?)\]\]/g,"<mark>$1</mark>");
+  $("ref").textContent=raw.reference_es||"";
+  $("out").innerHTML=show&&!r.nt?hl(raw.translation_es,r.errs):esc(raw.translation_es);
+  $("hidden").style.display=show?"none":"block";$("errs").style.display=$("adds").style.display=show?"":"none";
+  const sc=score(r);$("score").textContent=show?(sc===null?"–":sc):"?";
+  const raw25=Math.round(r.errs.reduce((s,e)=>s+(SEV[e.sev]??0),0)*10)/10;
+  $("scoreNote").textContent=r.nt?"Non-translation: replaces all individual annotations":raw25>25&&show?"Above 25 (a non-translation): your guidelines don't say whether to cap":"MQM penalty · 0 = no errors, higher = worse";
+  $("ntBtn").classList.toggle("nt",r.nt);
+  $("errs").innerHTML=r.nt?"":r.errs.map((e,k)=>`<div class="err sevb ${SEVCLS[e.sev]||""}${k===act?" act":""}" data-k="${k}">
+     <span class="n">${k+1}</span>
+     <select data-f="sub" aria-label="Subcategory">${SUBS.map(([s,c],j)=>`<option value="${esc(s)}"${s===e.sub?" selected":""}>${j+1} ${c} · ${esc(s)}</option>`).join("")}</select>
+     <select class="sev" data-f="sev" aria-label="Severity">${Object.keys(SEV).map(s=>`<option${s===e.sev?" selected":""}>${s}</option>`).join("")}</select>
+     <input class="span" data-f="span" value="${esc(e.span)}" placeholder="span (empty for an omission)" aria-label="Span">
+     <button class="x" data-del="${k}" aria-label="Delete error">✕</button>
+     ${e.note?`<div class="note">Claude: ${esc(e.note)}</div>`:""}</div>`).join("");
+  $("notes").value=raw.notes||"";status()}
+$("adds").innerHTML=SUBS.map(([s],j)=>`<button data-j="${j}">${esc(s)} <kbd>${j+1}</kbd></button>`).join("");
+
+// ---------- edits
+const cur=()=>rows[i];
+function addErr(j){const r=cur();if(r.nt)r.nt=false;
+  r.errs.push({sub:SUBS[j][0],sev:"Minor",span:lastSel,note:""});act=r.errs.length-1;lastSel="";
+  getSelection().removeAllRanges();changed();render()}
+function setSev(s){const r=cur();if(act<0||!r.errs[act])return;r.errs[act].sev=s;changed();render()}
+function delErr(k){const r=cur();r.errs.splice(k,1);act=Math.min(act,r.errs.length-1);changed();render()}
+function toggleNT(){const r=cur();r.nt=!r.nt;changed();render()}
+function markDone(){cur().reviewed=true;changed();go(1)}
+$("out").addEventListener("mouseup",()=>{const s=getSelection();if(s&&s.rangeCount&&$("out").contains(s.anchorNode))lastSel=s.toString().trim()});
+$("out").addEventListener("click",e=>{const t=e.target.closest(".e");if(t){act=+t.dataset.k;render()}});
+$("adds").onclick=e=>{const b=e.target.closest("button");if(b)addErr(+b.dataset.j)};
+$("adds").addEventListener("mousedown",e=>e.preventDefault());           // keep the text selection
+$("errs").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d)return delErr(+d.dataset.del);
+  const c=e.target.closest(".err");if(c&&+c.dataset.k!==act&&!/SELECT|INPUT/.test(e.target.tagName)){act=+c.dataset.k;render()}});
+$("errs").addEventListener("change",e=>{const c=e.target.closest(".err");if(!c)return;const k=+c.dataset.k,f=e.target.dataset.f;
+  cur().errs[k][f]=e.target.value;act=k;changed();render()});
+$("errs").addEventListener("focusin",e=>{const c=e.target.closest(".err");if(c)act=+c.dataset.k});
+$("errs").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();e.stopPropagation();e.target.blur()}});
+$("notes").oninput=e=>{cur().raw.notes=e.target.value;changed()};
+$("notes").onkeydown=e=>{if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();e.stopPropagation();e.target.blur()}};
+$("ntBtn").onclick=toggleNT;$("doneBtn").onclick=markDone;$("reveal").onclick=()=>{revealed=true;render()};
+$("hideFirst").onchange=render;
+
+// ---------- navigation
+const pass=k=>{const f=$("filter").value,r=rows[k];return f==="all"||(f==="un"&&!r.reviewed)||(f==="chk"&&/yes/i.test(r.raw.check_first||""))};
+function go0(){revealed=false;act=rows[i]?rows[i].errs.length?0:-1:-1;lastSel="";render()}
+function go(d){let k=i;do{k+=d}while(k>=0&&k<rows.length&&!pass(k));if(k>=0&&k<rows.length){i=k;go0()}else status("No more rows in that direction for this filter.")}
+function nextUn(){for(let s=1;s<=rows.length;s++){const k=(i+s)%rows.length;if(!rows[k].reviewed){i=k;return go0()}}status("Every row is reviewed. Press S to save.")}
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("jumpU").onclick=nextUn;
+$("jump").onchange=e=>{const k=+e.target.value-1;if(k>=0&&k<rows.length){i=k;go0()}};
+$("filter").onchange=()=>{if(!pass(i))go(1)};
+
+addEventListener("keydown",e=>{
+  if(!rows.length||e.metaKey||e.ctrlKey||e.altKey)return;
+  const el=document.activeElement;if(/INPUT|TEXTAREA|SELECT/.test(el.tagName)&&el.type!=="checkbox")return;
+  const k=e.key,r=cur(),show=!hasFirst||!$("hideFirst").checked||revealed||r.reviewed;
+  if(!show&&!/^(r|R|ArrowLeft|ArrowRight|g|G|s|S)$/.test(k))return;
+  if(/^[1-8]$/.test(k)){e.preventDefault();return addErr(+k-1)}
+  const map={n:()=>setSev("Neutral"),m:()=>setSev("Minor"),j:()=>setSev("Major"),p:()=>setSev("Minor punctuation error"),
+    x:toggleNT,r:()=>{revealed=true;render()},Enter:markDone,ArrowRight:()=>go(1),ArrowLeft:()=>go(-1),g:nextUn,s:()=>save(true),
+    t:()=>$("notes").focus(),Backspace:()=>{if(act>=0)delErr(act)},Delete:()=>{if(act>=0)delErr(act)},
+    ArrowDown:()=>{if(r.errs.length){act=(act+1)%r.errs.length;render()}},ArrowUp:()=>{if(r.errs.length){act=(act-1+r.errs.length)%r.errs.length;render()}}};
+  const f=map[k.length===1?k.toLowerCase():k];if(f){e.preventDefault();f()}});
+}
+</script>
+</body>
+</html>
