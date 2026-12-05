@@ -3,7 +3,6 @@ Translates the given sentances. Uses aspect_verbs.csv as input.
 
    (add --force to overwrite an existing grading sheet)
 
-Reads outputs/rq2/aspect_verbs.csv: rows with keep = 1
 Writes outputs/rq2/: grading_sheet.csv, grading_key.csv,
                      chains_raw.json (every step, incl. the pivot text), chain_quality.csv (BLEU/chrF).
 
