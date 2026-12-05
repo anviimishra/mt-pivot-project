@@ -1,14 +1,14 @@
 """
-Grade how tense is preserved. Uses Stanza to do this work.
+auto-grade the tense with Stanza, then results per chain.
 """
-import csv, math
+import csv, json, math, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from generate_test_sentences import pipeline, parse, past_verbs
 
 OUT = Path(__file__).resolve().parents[1] / "outputs" / "rq2"
-CHAINS = ["fr > es", "fr > it > es", "fr > pl > es", "fr > el > es", "fr > de > es", "fr > fi > es", "fr > en > es"]
+CHAINS = ["fr > es", "fr > it > es", "fr > pl > es", "fr > el > es", "fr > de > es", "fr > en > es"]
 GROUPS = {"imperfect, no context": lambda r: r["aspect"] == "imp" and r["context"] == "n",
           "imperfect, context": lambda r: r["aspect"] == "imp" and r["context"] == "y",
           "imperfect, all": lambda r: r["aspect"] == "imp",
@@ -99,32 +99,71 @@ def chart(res, who):
     fig.savefig(OUT / "kept_rate_by_chain.png")
 
 
+# Auto-grade the fixed translations from fix_aspect.py the same way as the originals
+def grade_fixed(rows, src_aspects, path):
+    fixed = json.load(open(path, encoding="utf-8"))
+    todo = [r for r in rows if r["uid"].rsplit(":", 2)[0] in fixed.get(r["chain"], {})]
+    if not todo:
+        print(f"\nNo grading items found in {path}")
+        return []
+    text = {id(r): fixed[r["chain"]][r["uid"].rsplit(":", 2)[0]] for r in todo}
+    uniq = list(dict.fromkeys(text.values()))
+    docs = dict(zip(uniq, parse(pipeline("es"), uniq, label="es fixed")))
+    for r in todo:
+        out = [a for s in docs[text[id(r)]].sentences for _, _, a in past_verbs(s)]
+        r["auto_fixed"] = auto_grade(r["aspect"], src_aspects[r["uid"].rsplit(":", 2)[0]], out)
+    res = table(todo, "auto_fixed", "AUTO-GRADE AFTER FIX (fix_aspect.py)")
+    print("\n  Grade changes (before -> after fix):")
+    for ch in CHAINS:
+        moves = Counter(f"{r['auto']}->{r['auto_fixed']}" for r in todo
+                        if r["chain"] == ch and r["auto"] != r["auto_fixed"])
+        if moves:
+            print(f"    {ch:14s} {dict(moves)}")
+    write_csv(OUT / "auto_grades_fixed.csv",
+              [{f: r[f] for f in ("item", "chain", "uid", "aspect", "context", "auto", "auto_fixed")} for r in todo])
+    return res
+
+
 def main():
     key = {k["item"]: k for k in read_csv(OUT / "grading_key.csv")}
     sheet = read_csv(OUT / "grading_sheet.csv")
+    if (OUT / "grading_sheet_extra.csv").exists():   # chains added later with add_chain.py
+        key.update({k["item"]: k for k in read_csv(OUT / "grading_key_extra.csv")})
+        sheet += read_csv(OUT / "grading_sheet_extra.csv")
     src_aspects = defaultdict(list)              # every French past verb per source sentence
     for v in read_csv(OUT / "aspect_verbs.csv"):
         src_aspects[f"{v['split']}:{v['id']}"].append(v["aspect"])
 
-    auto_path = OUT / "auto_grades.csv"          # tagged once, then reused
-    if not auto_path.exists():
-        print("Auto-grading with Stanza (first time only)")
-        docs = parse(pipeline("es"), [r["translation_es"] for r in sheet], label="es")
-        auto = []
-        for r, d in zip(sheet, docs):
+    auto_path = OUT / "auto_grades.csv"          # tagged once per row, then reused
+    auto = read_csv(auto_path) if auto_path.exists() else []
+    done = {a["item"] for a in auto}
+    todo = [r for r in sheet if r["item"] not in done]
+    if todo:
+        print(f"Auto-grading {len(todo)} new rows with Stanza")
+        docs = parse(pipeline("es"), [r["translation_es"] for r in todo], label="es")
+        for r, d in zip(todo, docs):
             k = key[r["item"]]
             out = [a for s in d.sentences for _, _, a in past_verbs(s)]
             sent = k["uid"].rsplit(":", 2)[0]
             auto.append({"item": r["item"], "auto_tense": auto_grade(k["aspect"], src_aspects[sent], out),
                          "auto_fr_aspects": "|".join(out)})
         write_csv(auto_path, auto)
-    auto = {a["item"]: a["auto_tense"] for a in read_csv(auto_path)}
+    auto = {a["item"]: a["auto_tense"] for a in auto}
 
     you_map = {"kept": "kept", "k": "kept", "changed": "changed", "c": "changed", "?": "?"}
     rows = [{**key[r["item"]], "you": you_map.get(r["tense"].strip().lower(), ""), "auto": auto[r["item"]],
              "became": r["became"].strip().lower()} for r in sheet]
+    repeats = [r for r in rows if r.get("repeat_of")]          # already-graded rows shown again (blinding)
+    rows = [r for r in rows if not r.get("repeat_of")]
     graded = sum(r["you"] != "" for r in rows)
-    print(f"rows: {len(rows)}   graded by you: {graded}   auto-grade: {dict(Counter(auto.values()))}")
+    print(f"rows: {len(rows)}   graded by you: {graded}   auto-grade: {dict(Counter(auto[r['item']] for r in rows))}")
+    first = {r["item"]: r["you"] for r in rows}
+    pairs = [(first.get(r["repeat_of"], ""), r["you"]) for r in repeats]
+    pairs = [(a, b) for a, b in pairs if a and b]
+    if pairs:
+        same = sum(a == b for a, b in pairs)
+        print(f"Your consistency on {len(pairs)} rows graded twice: same grade {same}/{len(pairs)} "
+              f"({same / len(pairs):.0%})")
 
     res = []
     if graded:
@@ -136,6 +175,8 @@ def main():
             if b:
                 print(f"    {ch:14s} {dict(b)}")
     res += table(rows, "auto", "AUTO-GRADE (Stanza)")
+    if len(sys.argv) > 1:
+        res += grade_fixed(rows, src_aspects, Path(sys.argv[1]))
 
     both = [r for r in rows if r["you"] in ("kept", "changed") and r["auto"] in ("kept", "changed")]
     if both:
@@ -153,7 +194,8 @@ def main():
     print("\nGeneral quality (from translate_chains.py):")
     for q in read_csv(OUT / "chain_quality.csv"):
         print(f"  {q['chain']:14s} BLEU {q['bleu']:>6}  chrF {q['chrf']:>6}")
-    print(f"\nSaved results.csv, auto_grades.csv and kept_rate_by_chain.png to {OUT}")
+    print(f"\nSaved results.csv, auto_grades.csv{', auto_grades_fixed.csv' if len(sys.argv) > 1 else ''} "
+          f"and kept_rate_by_chain.png to {OUT}")
 
 
 if __name__ == "__main__":

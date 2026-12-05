@@ -11,6 +11,7 @@ pandas
 
 # RQ2: aspectual cues (rq2/aspect_cues.py)
 stanza
+simalign
 
 # RQ3: LLM pivot chaining (rq3/llm_pivot_chaining.py)
 openai>=1.0

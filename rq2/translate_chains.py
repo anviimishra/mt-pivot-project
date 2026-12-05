@@ -17,12 +17,12 @@ from transformers import MarianMTModel, MarianTokenizer
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs" / "rq2"
 SEED = 13
-# All chains go French > Spanish; one pivot each, so all the same length.
-CHAINS = [["fr", "es"],                                   # direct
+# All chains go French > Spanish
+CHAINS = [["fr", "es"],        # direct
           ["fr", "it", "es"],  # Italian pivot
           ["fr", "pl", "es"],  # Polish pivot
           ["fr", "el", "es"],  # Greek pivot
-          ["fr", "de", "es"], # German pivot
+          ["fr", "de", "es"],  # German pivot
           ["fr", "fi", "es"],  # Finnish pivot
           ["fr", "en", "es"]]  # English pivot                          
 
