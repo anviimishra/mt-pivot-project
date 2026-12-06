@@ -1,12 +1,14 @@
-# Second-pass aspect fixer for French -> Spanish pivot chains.
-# Usage: python fix_aspect.py                      (demo on one sentence)
-#        python fix_aspect.py chains.json [out_dir]
+"""
+Second-pass aspect fixer for French -> Spanish pivot chains.
+Usage: python fix_aspect.py  (runs test/demo)
+      python fix_aspect.py chains.json [out_dir]
+"""
+
 import csv, json, sys, time
 from collections import Counter
 from pathlib import Path
 import torch
 from simalign import SentenceAligner
-
 from generate_test_sentences import OUT, feats, load_flores_splits, parse, past_verbs, pipeline
 
 AR = ["aba", "abas", "aba", "ábamos", "abais", "aban"]

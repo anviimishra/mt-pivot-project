@@ -1,4 +1,5 @@
-""" Plot BLEU, chrF and COMET scores of different chain lengths
+""" 
+Plot BLEU, chrF and COMET scores of different chain lengths
 """
 
 import pandas as pd

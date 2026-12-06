@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RQ2 MQM Reviewer</title>
 <style>
-/* VOICE: quiet marking desk, same as the RQ2 tense grader. IDEA: a proof sheet with errors marked in the margin.
-   PICTURE: the output sentence, large, with error spans underlined by severity. COLOUR: paper, ink; red major, amber minor, grey punctuation.
-   TYPE: system sans. LAYOUT: one column; sentences, then the error list, then keys. */
+
 :root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#16171a);--card:light-dark(#fff,#202226);--ink:light-dark(#1b1c1f,#ececea);
 --mut:light-dark(#6b6a64,#a3a29c);--line:light-dark(#e2e0d9,#33353a);--acc:light-dark(#2a5bd7,#7aa2ff);--ok:#1f8a4c;
 --maj:#c8352b;--min:#c77700;--pun:#7a7a80;--neu:#3d8fb0;--mark:light-dark(#ffe58a,#6b5a12)}
@@ -156,7 +154,6 @@ function load(text,name){
   i=Math.max(0,rows.findIndex(r=>!r.reviewed));go0()}
 function fail(m){$("status").textContent=m;$("empty").textContent=m}
 
-// ---------- save: rows -> CSV in the same layout (error slots grow if needed)
 function toCSV(){
   const n=Math.max(1,...rows.map(r=>r.nt?1:r.errs.length),...[0].concat(cols.filter(c=>/^error\d+_category$/.test(c)).map(c=>+c.match(/\d+/)[0])));
   const errCols=[];for(let j=1;j<=n;j++)errCols.push(`error${j}_category`,`error${j}_subcategory`,`error${j}_severity`,`error${j}_span`);
