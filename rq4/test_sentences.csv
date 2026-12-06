@@ -1,0 +1,201 @@
+id,phenomenon,gold,pair_id,de,hi_ref
+0,gender,Masc,g00,Der Nachbar war gestern krank.,पड़ोसी कल बीमार था।
+1,gender,Fem,g00,Die Nachbarin war gestern krank.,पड़ोसन कल बीमार थी।
+2,gender,Masc,g01,Der Nachbar lacht laut.,पड़ोसी ज़ोर से हँस रहा है।
+3,gender,Fem,g01,Die Nachbarin lacht laut.,पड़ोसन ज़ोर से हँस रही है।
+4,gender,Masc,g02,Der Verkäufer lacht laut.,विक्रेता ज़ोर से हँस रहा है।
+5,gender,Fem,g02,Die Verkäuferin lacht laut.,विक्रेता ज़ोर से हँस रही है।
+6,gender,Masc,g03,Der Fahrer lacht laut.,ड्राइवर ज़ोर से हँस रहा है।
+7,gender,Fem,g03,Die Fahrerin lacht laut.,ड्राइवर ज़ोर से हँस रही है।
+8,gender,Masc,g04,Der Student war gestern krank.,छात्र कल बीमार था।
+9,gender,Fem,g04,Die Studentin war gestern krank.,छात्रा कल बीमार थी।
+10,gender,Masc,g05,Der Verkäufer war gestern krank.,विक्रेता कल बीमार था।
+11,gender,Fem,g05,Die Verkäuferin war gestern krank.,विक्रेता कल बीमार थी।
+12,gender,Masc,g06,Der Student wohnt in Berlin.,छात्र बर्लिन में रहता है।
+13,gender,Fem,g06,Die Studentin wohnt in Berlin.,छात्रा बर्लिन में रहती है।
+14,gender,Masc,g07,Der Verkäufer kommt morgen.,विक्रेता कल आएगा।
+15,gender,Fem,g07,Die Verkäuferin kommt morgen.,विक्रेता कल आएगी।
+16,gender,Masc,g08,Der Arzt arbeitet hier.,डॉक्टर यहाँ काम करता है।
+17,gender,Fem,g08,Die Ärztin arbeitet hier.,डॉक्टर यहाँ काम करती है।
+18,gender,Masc,g09,Der Student arbeitet hier.,छात्र यहाँ काम करता है।
+19,gender,Fem,g09,Die Studentin arbeitet hier.,छात्रा यहाँ काम करती है।
+20,gender,Masc,g10,Der Verkäufer geht jeden Tag zur Arbeit.,विक्रेता रोज़ काम पर जाता है।
+21,gender,Fem,g10,Die Verkäuferin geht jeden Tag zur Arbeit.,विक्रेता रोज़ काम पर जाती है।
+22,gender,Masc,g11,Der Fahrer kommt morgen.,ड्राइवर कल आएगा।
+23,gender,Fem,g11,Die Fahrerin kommt morgen.,ड्राइवर कल आएगी।
+24,gender,Masc,g12,Der Arzt ist nach Hause gegangen.,डॉक्टर घर चला गया।
+25,gender,Fem,g12,Die Ärztin ist nach Hause gegangen.,डॉक्टर घर चली गई।
+26,gender,Masc,g13,Der Lehrer wohnt in Berlin.,अध्यापक बर्लिन में रहता है।
+27,gender,Fem,g13,Die Lehrerin wohnt in Berlin.,अध्यापिका बर्लिन में रहती है।
+28,gender,Masc,g14,Der Anwalt arbeitet hier.,वकील यहाँ काम करता है।
+29,gender,Fem,g14,Die Anwältin arbeitet hier.,वकील यहाँ काम करती है।
+30,gender,Masc,g15,Der Student lacht laut.,छात्र ज़ोर से हँस रहा है।
+31,gender,Fem,g15,Die Studentin lacht laut.,छात्रा ज़ोर से हँस रही है।
+32,gender,Masc,g16,Der Fahrer arbeitet hier.,ड्राइवर यहाँ काम करता है।
+33,gender,Fem,g16,Die Fahrerin arbeitet hier.,ड्राइवर यहाँ काम करती है।
+34,gender,Masc,g17,Der Lehrer war gestern krank.,अध्यापक कल बीमार था।
+35,gender,Fem,g17,Die Lehrerin war gestern krank.,अध्यापिका कल बीमार थी।
+36,gender,Masc,g18,Der Kollege kommt morgen.,सहकर्मी कल आएगा।
+37,gender,Fem,g18,Die Kollegin kommt morgen.,सहकर्मी कल आएगी।
+38,gender,Masc,g19,Der Fahrer ist nach Hause gegangen.,ड्राइवर घर चला गया।
+39,gender,Fem,g19,Die Fahrerin ist nach Hause gegangen.,ड्राइवर घर चली गई।
+40,gender,Masc,g20,Der Polizist lacht laut.,पुलिसकर्मी ज़ोर से हँस रहा है।
+41,gender,Fem,g20,Die Polizistin lacht laut.,पुलिसकर्मी ज़ोर से हँस रही है।
+42,gender,Masc,g21,Der Lehrer ist sehr müde.,अध्यापक बहुत थका हुआ है।
+43,gender,Fem,g21,Die Lehrerin ist sehr müde.,अध्यापिका बहुत थकी हुई है।
+44,gender,Masc,g22,Der Nachbar kommt morgen.,पड़ोसी कल आएगा।
+45,gender,Fem,g22,Die Nachbarin kommt morgen.,पड़ोसन कल आएगी।
+46,gender,Masc,g23,Der Fahrer ist sehr müde.,ड्राइवर बहुत थका हुआ है।
+47,gender,Fem,g23,Die Fahrerin ist sehr müde.,ड्राइवर बहुत थकी हुई है।
+48,gender,Masc,g24,Der Arzt ist gestern angekommen.,डॉक्टर कल आया।
+49,gender,Fem,g24,Die Ärztin ist gestern angekommen.,डॉक्टर कल आई।
+50,gender,Masc,g25,Der Fahrer wohnt in Berlin.,ड्राइवर बर्लिन में रहता है।
+51,gender,Fem,g25,Die Fahrerin wohnt in Berlin.,ड्राइवर बर्लिन में रहती है।
+52,gender,Masc,g26,Der Kollege lacht laut.,सहकर्मी ज़ोर से हँस रहा है।
+53,gender,Fem,g26,Die Kollegin lacht laut.,सहकर्मी ज़ोर से हँस रही है।
+54,gender,Masc,g27,Der Verkäufer ist sehr müde.,विक्रेता बहुत थका हुआ है।
+55,gender,Fem,g27,Die Verkäuferin ist sehr müde.,विक्रेता बहुत थकी हुई है।
+56,gender,Masc,g28,Der Arzt lacht laut.,डॉक्टर ज़ोर से हँस रहा है।
+57,gender,Fem,g28,Die Ärztin lacht laut.,डॉक्टर ज़ोर से हँस रही है।
+58,gender,Masc,g29,Der Nachbar geht jeden Tag zur Arbeit.,पड़ोसी रोज़ काम पर जाता है।
+59,gender,Fem,g29,Die Nachbarin geht jeden Tag zur Arbeit.,पड़ोसन रोज़ काम पर जाती है।
+60,gender,Masc,g30,Der Sänger kommt morgen.,गायक कल आएगा।
+61,gender,Fem,g30,Die Sängerin kommt morgen.,गायिका कल आएगी।
+62,gender,Masc,g31,Der Fahrer war gestern krank.,ड्राइवर कल बीमार था।
+63,gender,Fem,g31,Die Fahrerin war gestern krank.,ड्राइवर कल बीमार थी।
+64,gender,Masc,g32,Der Anwalt geht jeden Tag zur Arbeit.,वकील रोज़ काम पर जाता है।
+65,gender,Fem,g32,Die Anwältin geht jeden Tag zur Arbeit.,वकील रोज़ काम पर जाती है।
+66,gender,Masc,g33,Der Kollege schläft noch.,सहकर्मी अभी भी सो रहा है।
+67,gender,Fem,g33,Die Kollegin schläft noch.,सहकर्मी अभी भी सो रही है।
+68,gender,Masc,g34,Der Sänger ist nach Hause gegangen.,गायक घर चला गया।
+69,gender,Fem,g34,Die Sängerin ist nach Hause gegangen.,गायिका घर चली गई।
+70,gender,Masc,g35,Der Polizist geht jeden Tag zur Arbeit.,पुलिसकर्मी रोज़ काम पर जाता है।
+71,gender,Fem,g35,Die Polizistin geht jeden Tag zur Arbeit.,पुलिसकर्मी रोज़ काम पर जाती है।
+72,gender,Masc,g36,Der Sänger ist gestern angekommen.,गायक कल आया।
+73,gender,Fem,g36,Die Sängerin ist gestern angekommen.,गायिका कल आई।
+74,gender,Masc,g37,Der Sänger ist sehr müde.,गायक बहुत थका हुआ है।
+75,gender,Fem,g37,Die Sängerin ist sehr müde.,गायिका बहुत थकी हुई है।
+76,gender,Masc,g38,Der Lehrer lacht laut.,अध्यापक ज़ोर से हँस रहा है।
+77,gender,Fem,g38,Die Lehrerin lacht laut.,अध्यापिका ज़ोर से हँस रही है।
+78,gender,Masc,g39,Der Student geht jeden Tag zur Arbeit.,छात्र रोज़ काम पर जाता है।
+79,gender,Fem,g39,Die Studentin geht jeden Tag zur Arbeit.,छात्रा रोज़ काम पर जाती है।
+80,gender,Masc,g40,Der Kollege geht jeden Tag zur Arbeit.,सहकर्मी रोज़ काम पर जाता है।
+81,gender,Fem,g40,Die Kollegin geht jeden Tag zur Arbeit.,सहकर्मी रोज़ काम पर जाती है।
+82,gender,Masc,g41,Der Nachbar arbeitet hier.,पड़ोसी यहाँ काम करता है।
+83,gender,Fem,g41,Die Nachbarin arbeitet hier.,पड़ोसन यहाँ काम करती है।
+84,gender,Masc,g42,Der Kollege ist sehr müde.,सहकर्मी बहुत थका हुआ है।
+85,gender,Fem,g42,Die Kollegin ist sehr müde.,सहकर्मी बहुत थकी हुई है।
+86,gender,Masc,g43,Der Anwalt war gestern krank.,वकील कल बीमार था।
+87,gender,Fem,g43,Die Anwältin war gestern krank.,वकील कल बीमार थी।
+88,gender,Masc,g44,Der Verkäufer ist gestern angekommen.,विक्रेता कल आया।
+89,gender,Fem,g44,Die Verkäuferin ist gestern angekommen.,विक्रेता कल आई।
+90,gender,Masc,g45,Der Sänger schläft noch.,गायक अभी भी सो रहा है।
+91,gender,Fem,g45,Die Sängerin schläft noch.,गायिका अभी भी सो रही है।
+92,gender,Masc,g46,Der Fahrer ist gestern angekommen.,ड्राइवर कल आया।
+93,gender,Fem,g46,Die Fahrerin ist gestern angekommen.,ड्राइवर कल आई।
+94,gender,Masc,g47,Der Polizist wohnt in Berlin.,पुलिसकर्मी बर्लिन में रहता है।
+95,gender,Fem,g47,Die Polizistin wohnt in Berlin.,पुलिसकर्मी बर्लिन में रहती है।
+96,gender,Masc,g48,Der Nachbar wohnt in Berlin.,पड़ोसी बर्लिन में रहता है।
+97,gender,Fem,g48,Die Nachbarin wohnt in Berlin.,पड़ोसन बर्लिन में रहती है।
+98,gender,Masc,g49,Der Sänger lacht laut.,गायक ज़ोर से हँस रहा है।
+99,gender,Fem,g49,Die Sängerin lacht laut.,गायिका ज़ोर से हँस रही है।
+100,formality,informal,f00,Wo wohnst du?,तुम कहाँ रहते हो?
+101,formality,formal,f00,Wo wohnen Sie?,आप कहाँ रहते हैं?
+102,formality,informal,f01,Wie heißt du?,तुम्हारा नाम क्या है?
+103,formality,formal,f01,Wie heißen Sie?,आपका नाम क्या है?
+104,formality,informal,f02,Kannst du mir helfen?,क्या तुम मेरी मदद कर सकते हो?
+105,formality,formal,f02,Können Sie mir helfen?,क्या आप मेरी मदद कर सकते हैं?
+106,formality,informal,f03,Woher kommst du?,तुम कहाँ से हो?
+107,formality,formal,f03,Woher kommen Sie?,आप कहाँ से हैं?
+108,formality,informal,f04,Hast du heute Zeit?,क्या तुम्हारे पास आज समय है?
+109,formality,formal,f04,Haben Sie heute Zeit?,क्या आपके पास आज समय है?
+110,formality,informal,f05,Sprichst du Deutsch?,क्या तुम जर्मन बोलते हो?
+111,formality,formal,f05,Sprechen Sie Deutsch?,क्या आप जर्मन बोलते हैं?
+112,formality,informal,f06,Ich habe dein Buch gefunden.,मुझे तुम्हारी किताब मिल गई।
+113,formality,formal,f06,Ich habe Ihr Buch gefunden.,मुझे आपकी किताब मिल गई।
+114,formality,informal,f07,Danke für deine Hilfe.,तुम्हारी मदद के लिए धन्यवाद।
+115,formality,formal,f07,Danke für Ihre Hilfe.,आपकी मदद के लिए धन्यवाद।
+116,formality,informal,f08,Ich rufe dich morgen an.,मैं तुम्हें कल फ़ोन करूँगा।
+117,formality,formal,f08,Ich rufe Sie morgen an.,मैं आपको कल फ़ोन करूँगा।
+118,formality,informal,f09,Wie geht es dir?,तुम कैसे हो?
+119,formality,formal,f09,Wie geht es Ihnen?,आप कैसे हैं?
+120,formality,informal,f10,Möchtest du einen Tee?,क्या तुम चाय लोगे?
+121,formality,formal,f10,Möchten Sie einen Tee?,क्या आप चाय लेंगे?
+122,formality,informal,f11,Ich warte auf dich.,मैं तुम्हारा इंतज़ार कर रहा हूँ।
+123,formality,formal,f11,Ich warte auf Sie.,मैं आपका इंतज़ार कर रहा हूँ।
+124,formality,informal,f12,Wann kommst du nach Hause?,तुम घर कब आओगे?
+125,formality,formal,f12,Wann kommen Sie nach Hause?,आप घर कब आएँगे?
+126,formality,informal,f13,Bist du müde?,क्या तुम थके हुए हो?
+127,formality,formal,f13,Sind Sie müde?,क्या आप थके हुए हैं?
+128,formality,informal,f14,Was machst du beruflich?,तुम क्या काम करते हो?
+129,formality,formal,f14,Was machen Sie beruflich?,आप क्या काम करते हैं?
+130,formality,informal,f15,Ich habe dir eine Nachricht geschickt.,मैंने तुम्हें एक संदेश भेजा है।
+131,formality,formal,f15,Ich habe Ihnen eine Nachricht geschickt.,मैंने आपको एक संदेश भेजा है।
+132,formality,informal,f16,Wo arbeitest du?,तुम कहाँ काम करते हो?
+133,formality,formal,f16,Wo arbeiten Sie?,आप कहाँ काम करते हैं?
+134,formality,informal,f17,Ist das dein Auto?,क्या यह तुम्हारी गाड़ी है?
+135,formality,formal,f17,Ist das Ihr Auto?,क्या यह आपकी गाड़ी है?
+136,formality,informal,f18,Ich verstehe dich nicht.,मैं तुम्हारी बात नहीं समझ रहा।
+137,formality,formal,f18,Ich verstehe Sie nicht.,मैं आपकी बात नहीं समझ रहा।
+138,formality,informal,f19,Kannst du das bitte wiederholen?,क्या तुम इसे दोहरा सकते हो?
+139,formality,formal,f19,Können Sie das bitte wiederholen?,क्या आप इसे दोहरा सकते हैं?
+140,formality,informal,f20,Wie alt bist du?,तुम्हारी उम्र क्या है?
+141,formality,formal,f20,Wie alt sind Sie?,आपकी उम्र क्या है?
+142,formality,informal,f21,"Ich freue mich, dich zu sehen.",तुम्हें देखकर खुशी हुई।
+143,formality,formal,f21,"Ich freue mich, Sie zu sehen.",आपको देखकर खुशी हुई।
+144,formality,informal,f22,Brauchst du Hilfe?,क्या तुम्हें मदद चाहिए?
+145,formality,formal,f22,Brauchen Sie Hilfe?,क्या आपको मदद चाहिए?
+146,formality,informal,f23,Wohin fährst du morgen?,तुम कल कहाँ जा रहे हो?
+147,formality,formal,f23,Wohin fahren Sie morgen?,आप कल कहाँ जा रहे हैं?
+148,formality,informal,f24,Ich glaube dir.,मुझे तुम पर विश्वास है।
+149,formality,formal,f24,Ich glaube Ihnen.,मुझे आप पर विश्वास है।
+150,formality,informal,f25,Hast du Kinder?,क्या तुम्हारे बच्चे हैं?
+151,formality,formal,f25,Haben Sie Kinder?,क्या आपके बच्चे हैं?
+152,formality,informal,f26,Das ist für dich.,यह तुम्हारे लिए है।
+153,formality,formal,f26,Das ist für Sie.,यह आपके लिए है।
+154,formality,informal,f27,Kennst du diesen Mann?,क्या तुम इस आदमी को जानते हो?
+155,formality,formal,f27,Kennen Sie diesen Mann?,क्या आप इस आदमी को जानते हैं?
+156,formality,informal,f28,Wann hast du Geburtstag?,तुम्हारा जन्मदिन कब है?
+157,formality,formal,f28,Wann haben Sie Geburtstag?,आपका जन्मदिन कब है?
+158,formality,informal,f29,Ich gebe dir das Geld morgen.,मैं तुम्हें पैसे कल दूँगा।
+159,formality,formal,f29,Ich gebe Ihnen das Geld morgen.,मैं आपको पैसे कल दूँगा।
+160,formality,informal,f30,Hast du das Buch gesehen?,क्या तुमने किताब देखी?
+161,formality,formal,f30,Haben Sie das Buch gesehen?,क्या आपने किताब देखी?
+162,formality,informal,f31,Hast du das Buch gelesen?,क्या तुमने किताब पढ़ी?
+163,formality,formal,f31,Haben Sie das Buch gelesen?,क्या आपने किताब पढ़ी?
+164,formality,informal,f32,Hast du das Buch gekauft?,क्या तुमने किताब ख़रीदी?
+165,formality,formal,f32,Haben Sie das Buch gekauft?,क्या आपने किताब ख़रीदी?
+166,formality,informal,f33,Hast du das Buch geschrieben?,क्या तुमने किताब लिखी?
+167,formality,formal,f33,Haben Sie das Buch geschrieben?,क्या आपने किताब लिखी?
+168,formality,informal,f34,Hast du den Brief gesehen?,क्या तुमने चिट्ठी देखी?
+169,formality,formal,f34,Haben Sie den Brief gesehen?,क्या आपने चिट्ठी देखी?
+170,formality,informal,f35,Hast du den Brief gelesen?,क्या तुमने चिट्ठी पढ़ी?
+171,formality,formal,f35,Haben Sie den Brief gelesen?,क्या आपने चिट्ठी पढ़ी?
+172,formality,informal,f36,Hast du den Brief geschrieben?,क्या तुमने चिट्ठी लिखी?
+173,formality,formal,f36,Haben Sie den Brief geschrieben?,क्या आपने चिट्ठी लिखी?
+174,formality,informal,f37,Hast du die Zeitung gesehen?,क्या तुमने अख़बार देखा?
+175,formality,formal,f37,Haben Sie die Zeitung gesehen?,क्या आपने अख़बार देखा?
+176,formality,informal,f38,Hast du die Zeitung gelesen?,क्या तुमने अख़बार पढ़ा?
+177,formality,formal,f38,Haben Sie die Zeitung gelesen?,क्या आपने अख़बार पढ़ा?
+178,formality,informal,f39,Hast du die Zeitung gekauft?,क्या तुमने अख़बार ख़रीदा?
+179,formality,formal,f39,Haben Sie die Zeitung gekauft?,क्या आपने अख़बार ख़रीदा?
+180,formality,informal,f40,Hast du den Film gesehen?,क्या तुमने फ़िल्म देखी?
+181,formality,formal,f40,Haben Sie den Film gesehen?,क्या आपने फ़िल्म देखी?
+182,formality,informal,f41,Hast du das Auto gesehen?,क्या तुमने गाड़ी देखी?
+183,formality,formal,f41,Haben Sie das Auto gesehen?,क्या आपने गाड़ी देखी?
+184,formality,informal,f42,Hast du das Auto gekauft?,क्या तुमने गाड़ी ख़रीदी?
+185,formality,formal,f42,Haben Sie das Auto gekauft?,क्या आपने गाड़ी ख़रीदी?
+186,formality,informal,f43,Hast du das Haus gesehen?,क्या तुमने घर देखा?
+187,formality,formal,f43,Haben Sie das Haus gesehen?,क्या आपने घर देखा?
+188,formality,informal,f44,Hast du das Haus gekauft?,क्या तुमने घर ख़रीदा?
+189,formality,formal,f44,Haben Sie das Haus gekauft?,क्या आपने घर ख़रीदा?
+190,formality,informal,f45,Hast du die Nachricht gesehen?,क्या तुमने संदेश देखा?
+191,formality,formal,f45,Haben Sie die Nachricht gesehen?,क्या आपने संदेश देखा?
+192,formality,informal,f46,Hast du die Nachricht gelesen?,क्या तुमने संदेश पढ़ा?
+193,formality,formal,f46,Haben Sie die Nachricht gelesen?,क्या आपने संदेश पढ़ा?
+194,formality,informal,f47,Hast du die Nachricht geschrieben?,क्या तुमने संदेश लिखा?
+195,formality,formal,f47,Haben Sie die Nachricht geschrieben?,क्या आपने संदेश लिखा?
+196,formality,informal,f48,Hast du das Bild gesehen?,क्या तुमने तस्वीर देखी?
+197,formality,formal,f48,Haben Sie das Bild gesehen?,क्या आपने तस्वीर देखी?
+198,formality,informal,f49,Hast du das Bild gekauft?,क्या तुमने तस्वीर ख़रीदी?
+199,formality,formal,f49,Haben Sie das Bild gekauft?,क्या आपने तस्वीर ख़रीदी?

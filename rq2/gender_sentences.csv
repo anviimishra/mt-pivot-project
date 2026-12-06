@@ -1,0 +1,201 @@
+id,gold,pair_id,de,fr_ref
+0,Masc,g000,Der Lehrer ist gestern angekommen.,L'enseignant est arrivé hier.
+1,Fem,g000,Die Lehrerin ist gestern angekommen.,L'enseignante est arrivée hier.
+2,Masc,g001,Der Lehrer ist sehr müde.,L'enseignant est très fatigué.
+3,Fem,g001,Die Lehrerin ist sehr müde.,L'enseignante est très fatiguée.
+4,Masc,g002,Der Lehrer ist sehr glücklich.,L'enseignant est très heureux.
+5,Fem,g002,Die Lehrerin ist sehr glücklich.,L'enseignante est très heureuse.
+6,Masc,g003,Der Lehrer ist nach Hause gegangen.,L'enseignant est rentré à la maison.
+7,Fem,g003,Die Lehrerin ist nach Hause gegangen.,L'enseignante est rentrée à la maison.
+8,Masc,g004,Der Lehrer ist sehr nett.,L'enseignant est très gentil.
+9,Fem,g004,Die Lehrerin ist sehr nett.,L'enseignante est très gentille.
+10,Masc,g005,Der Lehrer ist sehr zufrieden.,L'enseignant est très satisfait.
+11,Fem,g005,Die Lehrerin ist sehr zufrieden.,L'enseignante est très satisfaite.
+12,Masc,g006,Der Lehrer ist neu hier.,L'enseignant est nouveau ici.
+13,Fem,g006,Die Lehrerin ist neu hier.,L'enseignante est nouvelle ici.
+14,Masc,g007,Der Lehrer ist heute früh aufgestanden.,L'enseignant s'est levé tôt aujourd'hui.
+15,Fem,g007,Die Lehrerin ist heute früh aufgestanden.,L'enseignante s'est levée tôt aujourd'hui.
+16,Masc,g008,Der Lehrer ist sehr beschäftigt.,L'enseignant est très occupé.
+17,Fem,g008,Die Lehrerin ist sehr beschäftigt.,L'enseignante est très occupée.
+18,Masc,g009,Der Lehrer ist nach Paris gefahren.,L'enseignant est allé à Paris.
+19,Fem,g009,Die Lehrerin ist nach Paris gefahren.,L'enseignante est allée à Paris.
+20,Masc,g010,Der Arzt ist gestern angekommen.,Le médecin est arrivé hier.
+21,Fem,g010,Die Ärztin ist gestern angekommen.,La médecin est arrivée hier.
+22,Masc,g011,Der Arzt ist sehr müde.,Le médecin est très fatigué.
+23,Fem,g011,Die Ärztin ist sehr müde.,La médecin est très fatiguée.
+24,Masc,g012,Der Arzt ist sehr glücklich.,Le médecin est très heureux.
+25,Fem,g012,Die Ärztin ist sehr glücklich.,La médecin est très heureuse.
+26,Masc,g013,Der Arzt ist nach Hause gegangen.,Le médecin est rentré à la maison.
+27,Fem,g013,Die Ärztin ist nach Hause gegangen.,La médecin est rentrée à la maison.
+28,Masc,g014,Der Arzt ist sehr nett.,Le médecin est très gentil.
+29,Fem,g014,Die Ärztin ist sehr nett.,La médecin est très gentille.
+30,Masc,g015,Der Arzt ist sehr zufrieden.,Le médecin est très satisfait.
+31,Fem,g015,Die Ärztin ist sehr zufrieden.,La médecin est très satisfaite.
+32,Masc,g016,Der Arzt ist neu hier.,Le médecin est nouveau ici.
+33,Fem,g016,Die Ärztin ist neu hier.,La médecin est nouvelle ici.
+34,Masc,g017,Der Arzt ist heute früh aufgestanden.,Le médecin s'est levé tôt aujourd'hui.
+35,Fem,g017,Die Ärztin ist heute früh aufgestanden.,La médecin s'est levée tôt aujourd'hui.
+36,Masc,g018,Der Arzt ist sehr beschäftigt.,Le médecin est très occupé.
+37,Fem,g018,Die Ärztin ist sehr beschäftigt.,La médecin est très occupée.
+38,Masc,g019,Der Arzt ist nach Paris gefahren.,Le médecin est allé à Paris.
+39,Fem,g019,Die Ärztin ist nach Paris gefahren.,La médecin est allée à Paris.
+40,Masc,g020,Der Student ist gestern angekommen.,L'étudiant est arrivé hier.
+41,Fem,g020,Die Studentin ist gestern angekommen.,L'étudiante est arrivée hier.
+42,Masc,g021,Der Student ist sehr müde.,L'étudiant est très fatigué.
+43,Fem,g021,Die Studentin ist sehr müde.,L'étudiante est très fatiguée.
+44,Masc,g022,Der Student ist sehr glücklich.,L'étudiant est très heureux.
+45,Fem,g022,Die Studentin ist sehr glücklich.,L'étudiante est très heureuse.
+46,Masc,g023,Der Student ist nach Hause gegangen.,L'étudiant est rentré à la maison.
+47,Fem,g023,Die Studentin ist nach Hause gegangen.,L'étudiante est rentrée à la maison.
+48,Masc,g024,Der Student ist sehr nett.,L'étudiant est très gentil.
+49,Fem,g024,Die Studentin ist sehr nett.,L'étudiante est très gentille.
+50,Masc,g025,Der Student ist sehr zufrieden.,L'étudiant est très satisfait.
+51,Fem,g025,Die Studentin ist sehr zufrieden.,L'étudiante est très satisfaite.
+52,Masc,g026,Der Student ist neu hier.,L'étudiant est nouveau ici.
+53,Fem,g026,Die Studentin ist neu hier.,L'étudiante est nouvelle ici.
+54,Masc,g027,Der Student ist heute früh aufgestanden.,L'étudiant s'est levé tôt aujourd'hui.
+55,Fem,g027,Die Studentin ist heute früh aufgestanden.,L'étudiante s'est levée tôt aujourd'hui.
+56,Masc,g028,Der Student ist sehr beschäftigt.,L'étudiant est très occupé.
+57,Fem,g028,Die Studentin ist sehr beschäftigt.,L'étudiante est très occupée.
+58,Masc,g029,Der Student ist nach Paris gefahren.,L'étudiant est allé à Paris.
+59,Fem,g029,Die Studentin ist nach Paris gefahren.,L'étudiante est allée à Paris.
+60,Masc,g030,Der Nachbar ist gestern angekommen.,Le voisin est arrivé hier.
+61,Fem,g030,Die Nachbarin ist gestern angekommen.,La voisine est arrivée hier.
+62,Masc,g031,Der Nachbar ist sehr müde.,Le voisin est très fatigué.
+63,Fem,g031,Die Nachbarin ist sehr müde.,La voisine est très fatiguée.
+64,Masc,g032,Der Nachbar ist sehr glücklich.,Le voisin est très heureux.
+65,Fem,g032,Die Nachbarin ist sehr glücklich.,La voisine est très heureuse.
+66,Masc,g033,Der Nachbar ist nach Hause gegangen.,Le voisin est rentré à la maison.
+67,Fem,g033,Die Nachbarin ist nach Hause gegangen.,La voisine est rentrée à la maison.
+68,Masc,g034,Der Nachbar ist sehr nett.,Le voisin est très gentil.
+69,Fem,g034,Die Nachbarin ist sehr nett.,La voisine est très gentille.
+70,Masc,g035,Der Nachbar ist sehr zufrieden.,Le voisin est très satisfait.
+71,Fem,g035,Die Nachbarin ist sehr zufrieden.,La voisine est très satisfaite.
+72,Masc,g036,Der Nachbar ist neu hier.,Le voisin est nouveau ici.
+73,Fem,g036,Die Nachbarin ist neu hier.,La voisine est nouvelle ici.
+74,Masc,g037,Der Nachbar ist heute früh aufgestanden.,Le voisin s'est levé tôt aujourd'hui.
+75,Fem,g037,Die Nachbarin ist heute früh aufgestanden.,La voisine s'est levée tôt aujourd'hui.
+76,Masc,g038,Der Nachbar ist sehr beschäftigt.,Le voisin est très occupé.
+77,Fem,g038,Die Nachbarin ist sehr beschäftigt.,La voisine est très occupée.
+78,Masc,g039,Der Nachbar ist nach Paris gefahren.,Le voisin est allé à Paris.
+79,Fem,g039,Die Nachbarin ist nach Paris gefahren.,La voisine est allée à Paris.
+80,Masc,g040,Der Sänger ist gestern angekommen.,Le chanteur est arrivé hier.
+81,Fem,g040,Die Sängerin ist gestern angekommen.,La chanteuse est arrivée hier.
+82,Masc,g041,Der Sänger ist sehr müde.,Le chanteur est très fatigué.
+83,Fem,g041,Die Sängerin ist sehr müde.,La chanteuse est très fatiguée.
+84,Masc,g042,Der Sänger ist sehr glücklich.,Le chanteur est très heureux.
+85,Fem,g042,Die Sängerin ist sehr glücklich.,La chanteuse est très heureuse.
+86,Masc,g043,Der Sänger ist nach Hause gegangen.,Le chanteur est rentré à la maison.
+87,Fem,g043,Die Sängerin ist nach Hause gegangen.,La chanteuse est rentrée à la maison.
+88,Masc,g044,Der Sänger ist sehr nett.,Le chanteur est très gentil.
+89,Fem,g044,Die Sängerin ist sehr nett.,La chanteuse est très gentille.
+90,Masc,g045,Der Sänger ist sehr zufrieden.,Le chanteur est très satisfait.
+91,Fem,g045,Die Sängerin ist sehr zufrieden.,La chanteuse est très satisfaite.
+92,Masc,g046,Der Sänger ist neu hier.,Le chanteur est nouveau ici.
+93,Fem,g046,Die Sängerin ist neu hier.,La chanteuse est nouvelle ici.
+94,Masc,g047,Der Sänger ist heute früh aufgestanden.,Le chanteur s'est levé tôt aujourd'hui.
+95,Fem,g047,Die Sängerin ist heute früh aufgestanden.,La chanteuse s'est levée tôt aujourd'hui.
+96,Masc,g048,Der Sänger ist sehr beschäftigt.,Le chanteur est très occupé.
+97,Fem,g048,Die Sängerin ist sehr beschäftigt.,La chanteuse est très occupée.
+98,Masc,g049,Der Sänger ist nach Paris gefahren.,Le chanteur est allé à Paris.
+99,Fem,g049,Die Sängerin ist nach Paris gefahren.,La chanteuse est allée à Paris.
+100,Masc,g050,Der Kollege ist gestern angekommen.,Le collègue est arrivé hier.
+101,Fem,g050,Die Kollegin ist gestern angekommen.,La collègue est arrivée hier.
+102,Masc,g051,Der Kollege ist sehr müde.,Le collègue est très fatigué.
+103,Fem,g051,Die Kollegin ist sehr müde.,La collègue est très fatiguée.
+104,Masc,g052,Der Kollege ist sehr glücklich.,Le collègue est très heureux.
+105,Fem,g052,Die Kollegin ist sehr glücklich.,La collègue est très heureuse.
+106,Masc,g053,Der Kollege ist nach Hause gegangen.,Le collègue est rentré à la maison.
+107,Fem,g053,Die Kollegin ist nach Hause gegangen.,La collègue est rentrée à la maison.
+108,Masc,g054,Der Kollege ist sehr nett.,Le collègue est très gentil.
+109,Fem,g054,Die Kollegin ist sehr nett.,La collègue est très gentille.
+110,Masc,g055,Der Kollege ist sehr zufrieden.,Le collègue est très satisfait.
+111,Fem,g055,Die Kollegin ist sehr zufrieden.,La collègue est très satisfaite.
+112,Masc,g056,Der Kollege ist neu hier.,Le collègue est nouveau ici.
+113,Fem,g056,Die Kollegin ist neu hier.,La collègue est nouvelle ici.
+114,Masc,g057,Der Kollege ist heute früh aufgestanden.,Le collègue s'est levé tôt aujourd'hui.
+115,Fem,g057,Die Kollegin ist heute früh aufgestanden.,La collègue s'est levée tôt aujourd'hui.
+116,Masc,g058,Der Kollege ist sehr beschäftigt.,Le collègue est très occupé.
+117,Fem,g058,Die Kollegin ist sehr beschäftigt.,La collègue est très occupée.
+118,Masc,g059,Der Kollege ist nach Paris gefahren.,Le collègue est allé à Paris.
+119,Fem,g059,Die Kollegin ist nach Paris gefahren.,La collègue est allée à Paris.
+120,Masc,g060,Der Anwalt ist gestern angekommen.,L'avocat est arrivé hier.
+121,Fem,g060,Die Anwältin ist gestern angekommen.,L'avocate est arrivée hier.
+122,Masc,g061,Der Anwalt ist sehr müde.,L'avocat est très fatigué.
+123,Fem,g061,Die Anwältin ist sehr müde.,L'avocate est très fatiguée.
+124,Masc,g062,Der Anwalt ist sehr glücklich.,L'avocat est très heureux.
+125,Fem,g062,Die Anwältin ist sehr glücklich.,L'avocate est très heureuse.
+126,Masc,g063,Der Anwalt ist nach Hause gegangen.,L'avocat est rentré à la maison.
+127,Fem,g063,Die Anwältin ist nach Hause gegangen.,L'avocate est rentrée à la maison.
+128,Masc,g064,Der Anwalt ist sehr nett.,L'avocat est très gentil.
+129,Fem,g064,Die Anwältin ist sehr nett.,L'avocate est très gentille.
+130,Masc,g065,Der Anwalt ist sehr zufrieden.,L'avocat est très satisfait.
+131,Fem,g065,Die Anwältin ist sehr zufrieden.,L'avocate est très satisfaite.
+132,Masc,g066,Der Anwalt ist neu hier.,L'avocat est nouveau ici.
+133,Fem,g066,Die Anwältin ist neu hier.,L'avocate est nouvelle ici.
+134,Masc,g067,Der Anwalt ist heute früh aufgestanden.,L'avocat s'est levé tôt aujourd'hui.
+135,Fem,g067,Die Anwältin ist heute früh aufgestanden.,L'avocate s'est levée tôt aujourd'hui.
+136,Masc,g068,Der Anwalt ist sehr beschäftigt.,L'avocat est très occupé.
+137,Fem,g068,Die Anwältin ist sehr beschäftigt.,L'avocate est très occupée.
+138,Masc,g069,Der Anwalt ist nach Paris gefahren.,L'avocat est allé à Paris.
+139,Fem,g069,Die Anwältin ist nach Paris gefahren.,L'avocate est allée à Paris.
+140,Masc,g070,Der Fahrer ist gestern angekommen.,Le conducteur est arrivé hier.
+141,Fem,g070,Die Fahrerin ist gestern angekommen.,La conductrice est arrivée hier.
+142,Masc,g071,Der Fahrer ist sehr müde.,Le conducteur est très fatigué.
+143,Fem,g071,Die Fahrerin ist sehr müde.,La conductrice est très fatiguée.
+144,Masc,g072,Der Fahrer ist sehr glücklich.,Le conducteur est très heureux.
+145,Fem,g072,Die Fahrerin ist sehr glücklich.,La conductrice est très heureuse.
+146,Masc,g073,Der Fahrer ist nach Hause gegangen.,Le conducteur est rentré à la maison.
+147,Fem,g073,Die Fahrerin ist nach Hause gegangen.,La conductrice est rentrée à la maison.
+148,Masc,g074,Der Fahrer ist sehr nett.,Le conducteur est très gentil.
+149,Fem,g074,Die Fahrerin ist sehr nett.,La conductrice est très gentille.
+150,Masc,g075,Der Fahrer ist sehr zufrieden.,Le conducteur est très satisfait.
+151,Fem,g075,Die Fahrerin ist sehr zufrieden.,La conductrice est très satisfaite.
+152,Masc,g076,Der Fahrer ist neu hier.,Le conducteur est nouveau ici.
+153,Fem,g076,Die Fahrerin ist neu hier.,La conductrice est nouvelle ici.
+154,Masc,g077,Der Fahrer ist heute früh aufgestanden.,Le conducteur s'est levé tôt aujourd'hui.
+155,Fem,g077,Die Fahrerin ist heute früh aufgestanden.,La conductrice s'est levée tôt aujourd'hui.
+156,Masc,g078,Der Fahrer ist sehr beschäftigt.,Le conducteur est très occupé.
+157,Fem,g078,Die Fahrerin ist sehr beschäftigt.,La conductrice est très occupée.
+158,Masc,g079,Der Fahrer ist nach Paris gefahren.,Le conducteur est allé à Paris.
+159,Fem,g079,Die Fahrerin ist nach Paris gefahren.,La conductrice est allée à Paris.
+160,Masc,g080,Der Journalist ist gestern angekommen.,Le journaliste est arrivé hier.
+161,Fem,g080,Die Journalistin ist gestern angekommen.,La journaliste est arrivée hier.
+162,Masc,g081,Der Journalist ist sehr müde.,Le journaliste est très fatigué.
+163,Fem,g081,Die Journalistin ist sehr müde.,La journaliste est très fatiguée.
+164,Masc,g082,Der Journalist ist sehr glücklich.,Le journaliste est très heureux.
+165,Fem,g082,Die Journalistin ist sehr glücklich.,La journaliste est très heureuse.
+166,Masc,g083,Der Journalist ist nach Hause gegangen.,Le journaliste est rentré à la maison.
+167,Fem,g083,Die Journalistin ist nach Hause gegangen.,La journaliste est rentrée à la maison.
+168,Masc,g084,Der Journalist ist sehr nett.,Le journaliste est très gentil.
+169,Fem,g084,Die Journalistin ist sehr nett.,La journaliste est très gentille.
+170,Masc,g085,Der Journalist ist sehr zufrieden.,Le journaliste est très satisfait.
+171,Fem,g085,Die Journalistin ist sehr zufrieden.,La journaliste est très satisfaite.
+172,Masc,g086,Der Journalist ist neu hier.,Le journaliste est nouveau ici.
+173,Fem,g086,Die Journalistin ist neu hier.,La journaliste est nouvelle ici.
+174,Masc,g087,Der Journalist ist heute früh aufgestanden.,Le journaliste s'est levé tôt aujourd'hui.
+175,Fem,g087,Die Journalistin ist heute früh aufgestanden.,La journaliste s'est levée tôt aujourd'hui.
+176,Masc,g088,Der Journalist ist sehr beschäftigt.,Le journaliste est très occupé.
+177,Fem,g088,Die Journalistin ist sehr beschäftigt.,La journaliste est très occupée.
+178,Masc,g089,Der Journalist ist nach Paris gefahren.,Le journaliste est allé à Paris.
+179,Fem,g089,Die Journalistin ist nach Paris gefahren.,La journaliste est allée à Paris.
+180,Masc,g090,Der Kellner ist gestern angekommen.,Le serveur est arrivé hier.
+181,Fem,g090,Die Kellnerin ist gestern angekommen.,La serveuse est arrivée hier.
+182,Masc,g091,Der Kellner ist sehr müde.,Le serveur est très fatigué.
+183,Fem,g091,Die Kellnerin ist sehr müde.,La serveuse est très fatiguée.
+184,Masc,g092,Der Kellner ist sehr glücklich.,Le serveur est très heureux.
+185,Fem,g092,Die Kellnerin ist sehr glücklich.,La serveuse est très heureuse.
+186,Masc,g093,Der Kellner ist nach Hause gegangen.,Le serveur est rentré à la maison.
+187,Fem,g093,Die Kellnerin ist nach Hause gegangen.,La serveuse est rentrée à la maison.
+188,Masc,g094,Der Kellner ist sehr nett.,Le serveur est très gentil.
+189,Fem,g094,Die Kellnerin ist sehr nett.,La serveuse est très gentille.
+190,Masc,g095,Der Kellner ist sehr zufrieden.,Le serveur est très satisfait.
+191,Fem,g095,Die Kellnerin ist sehr zufrieden.,La serveuse est très satisfaite.
+192,Masc,g096,Der Kellner ist neu hier.,Le serveur est nouveau ici.
+193,Fem,g096,Die Kellnerin ist neu hier.,La serveuse est nouvelle ici.
+194,Masc,g097,Der Kellner ist heute früh aufgestanden.,Le serveur s'est levé tôt aujourd'hui.
+195,Fem,g097,Die Kellnerin ist heute früh aufgestanden.,La serveuse s'est levée tôt aujourd'hui.
+196,Masc,g098,Der Kellner ist sehr beschäftigt.,Le serveur est très occupé.
+197,Fem,g098,Die Kellnerin ist sehr beschäftigt.,La serveuse est très occupée.
+198,Masc,g099,Der Kellner ist nach Paris gefahren.,Le serveur est allé à Paris.
+199,Fem,g099,Die Kellnerin ist nach Paris gefahren.,La serveuse est allée à Paris.

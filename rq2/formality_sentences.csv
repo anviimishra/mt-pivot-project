@@ -1,0 +1,397 @@
+id,gold,pair_id,de
+0,informal,p00,Wo wohnst du?
+1,formal,p00,Wo wohnen Sie?
+2,informal,p01,Wie heißt du?
+3,formal,p01,Wie heißen Sie?
+4,informal,p02,Kannst du mir helfen?
+5,formal,p02,Können Sie mir helfen?
+6,informal,p03,Woher kommst du?
+7,formal,p03,Woher kommen Sie?
+8,informal,p04,Hast du heute Zeit?
+9,formal,p04,Haben Sie heute Zeit?
+10,informal,p05,Sprichst du Englisch?
+11,formal,p05,Sprechen Sie Englisch?
+12,informal,p06,Ich habe dein Buch gefunden.
+13,formal,p06,Ich habe Ihr Buch gefunden.
+14,informal,p07,Danke für deine Hilfe.
+15,formal,p07,Danke für Ihre Hilfe.
+16,informal,p08,Ich rufe dich morgen an.
+17,formal,p08,Ich rufe Sie morgen an.
+18,informal,p09,Wie geht es dir?
+19,formal,p09,Wie geht es Ihnen?
+20,informal,p10,Möchtest du einen Tee?
+21,formal,p10,Möchten Sie einen Tee?
+22,informal,p11,Ich warte auf dich.
+23,formal,p11,Ich warte auf Sie.
+24,informal,p12,Wann kommst du nach Hause?
+25,formal,p12,Wann kommen Sie nach Hause?
+26,informal,p13,Bist du müde?
+27,formal,p13,Sind Sie müde?
+28,informal,p14,Was machst du beruflich?
+29,formal,p14,Was machen Sie beruflich?
+30,informal,p15,Ich habe dir eine Nachricht geschickt.
+31,formal,p15,Ich habe Ihnen eine Nachricht geschickt.
+32,informal,p16,Wo arbeitest du?
+33,formal,p16,Wo arbeiten Sie?
+34,informal,p17,Ist das dein Auto?
+35,formal,p17,Ist das Ihr Auto?
+36,informal,p18,Ich verstehe dich nicht.
+37,formal,p18,Ich verstehe Sie nicht.
+38,informal,p19,Kannst du das bitte wiederholen?
+39,formal,p19,Können Sie das bitte wiederholen?
+40,informal,p20,Wie alt bist du?
+41,formal,p20,Wie alt sind Sie?
+42,informal,p21,"Ich freue mich, dich zu sehen."
+43,formal,p21,"Ich freue mich, Sie zu sehen."
+44,informal,p22,Brauchst du Hilfe?
+45,formal,p22,Brauchen Sie Hilfe?
+46,informal,p23,Wohin fährst du morgen?
+47,formal,p23,Wohin fahren Sie morgen?
+48,informal,p24,Ich glaube dir.
+49,formal,p24,Ich glaube Ihnen.
+50,informal,p25,Hast du Kinder?
+51,formal,p25,Haben Sie Kinder?
+52,informal,p26,Das ist für dich.
+53,formal,p26,Das ist für Sie.
+54,informal,p27,Kennst du diesen Mann?
+55,formal,p27,Kennen Sie diesen Mann?
+56,informal,p28,Wann hast du Geburtstag?
+57,formal,p28,Wann haben Sie Geburtstag?
+58,informal,p29,Ich gebe dir das Geld morgen.
+59,formal,p29,Ich gebe Ihnen das Geld morgen.
+60,informal,p30,Hast du das Buch gelesen?
+61,formal,p30,Haben Sie das Buch gelesen?
+62,informal,p31,Hast du den Brief geschrieben?
+63,formal,p31,Haben Sie den Brief geschrieben?
+64,informal,p32,Hast du die Zeitung gekauft?
+65,formal,p32,Haben Sie die Zeitung gekauft?
+66,informal,p33,Hast du den Film gesehen?
+67,formal,p33,Haben Sie den Film gesehen?
+68,informal,p34,Hast du das Haus verkauft?
+69,formal,p34,Haben Sie das Haus verkauft?
+70,informal,p35,Hast du gut geschlafen?
+71,formal,p35,Haben Sie gut geschlafen?
+72,informal,p36,Kommst du heute Abend mit?
+73,formal,p36,Kommen Sie heute Abend mit?
+74,informal,p37,Kannst du mir den Weg zeigen?
+75,formal,p37,Können Sie mir den Weg zeigen?
+76,informal,p38,Ich habe dich gestern gesehen.
+77,formal,p38,Ich habe Sie gestern gesehen.
+78,informal,p39,Ist dein Bruder auch hier?
+79,formal,p39,Ist Ihr Bruder auch hier?
+80,informal,p40,Hast du schon gegessen?
+81,formal,p40,Haben Sie schon gegessen?
+82,informal,p41,Weißt du, wo der Bahnhof ist?
+83,formal,p41,"Wissen Sie, wo der Bahnhof ist?"
+84,informal,p42,Ich schreibe dir morgen eine E-Mail.
+85,formal,p42,Ich schreibe Ihnen morgen eine E-Mail.
+86,informal,p43,Wie war dein Urlaub?
+87,formal,p43,Wie war Ihr Urlaub?
+88,informal,p44,Kannst du langsamer sprechen?
+89,formal,p44,Können Sie langsamer sprechen?
+90,informal,p45,Ich danke dir für alles.
+91,formal,p45,Ich danke Ihnen für alles.
+92,informal,p46,Trinkst du Kaffee?
+93,formal,p46,Trinken Sie Kaffee?
+94,informal,p47,Wo ist deine Tasche?
+95,formal,p47,Wo ist Ihre Tasche?
+96,informal,p48,Hast du meine Nachricht bekommen?
+97,formal,p48,Haben Sie meine Nachricht bekommen?
+98,informal,p49,Ich helfe dir gern.
+99,formal,p49,Ich helfe Ihnen gern.
+100,informal,p050,Wo ist dein Buch?
+101,formal,p050,Wo ist Ihr Buch?
+102,informal,p051,Wo ist dein Auto?
+103,formal,p051,Wo ist Ihr Auto?
+104,informal,p052,Wo ist dein Handy?
+105,formal,p052,Wo ist Ihr Handy?
+106,informal,p053,Wo ist dein Fahrrad?
+107,formal,p053,Wo ist Ihr Fahrrad?
+108,informal,p054,Wo ist dein Haus?
+109,formal,p054,Wo ist Ihr Haus?
+110,informal,p055,Wo ist dein Schlüssel?
+111,formal,p055,Wo ist Ihr Schlüssel?
+112,informal,p056,Wo ist dein Pass?
+113,formal,p056,Wo ist Ihr Pass?
+114,informal,p057,Wo ist dein Koffer?
+115,formal,p057,Wo ist Ihr Koffer?
+116,informal,p058,Wo ist dein Mantel?
+117,formal,p058,Wo ist Ihr Mantel?
+118,informal,p059,Wo ist dein Regenschirm?
+119,formal,p059,Wo ist Ihr Regenschirm?
+120,informal,p060,Wo ist deine Jacke?
+121,formal,p060,Wo ist Ihre Jacke?
+122,informal,p061,Wo ist deine Brille?
+123,formal,p061,Wo ist Ihre Brille?
+124,informal,p062,Wo ist deine Adresse?
+125,formal,p062,Wo ist Ihre Adresse?
+126,informal,p063,Wo ist deine Telefonnummer?
+127,formal,p063,Wo ist Ihre Telefonnummer?
+128,informal,p064,Wo ist deine Kamera?
+129,formal,p064,Wo ist Ihre Kamera?
+130,informal,p065,Wo ist deine Geldbörse?
+131,formal,p065,Wo ist Ihre Geldbörse?
+132,informal,p066,Wo ist dein Hund?
+133,formal,p066,Wo ist Ihr Hund?
+134,informal,p067,Wo ist deine Katze?
+135,formal,p067,Wo ist Ihre Katze?
+136,informal,p068,Ich habe dein Auto gefunden.
+137,formal,p068,Ich habe Ihr Auto gefunden.
+138,informal,p069,Ich habe dein Handy gefunden.
+139,formal,p069,Ich habe Ihr Handy gefunden.
+140,informal,p070,Ich habe dein Fahrrad gefunden.
+141,formal,p070,Ich habe Ihr Fahrrad gefunden.
+142,informal,p071,Ich habe dein Haus gefunden.
+143,formal,p071,Ich habe Ihr Haus gefunden.
+144,informal,p072,Ich habe deinen Schlüssel gefunden.
+145,formal,p072,Ich habe Ihren Schlüssel gefunden.
+146,informal,p073,Ich habe deinen Pass gefunden.
+147,formal,p073,Ich habe Ihren Pass gefunden.
+148,informal,p074,Ich habe deinen Koffer gefunden.
+149,formal,p074,Ich habe Ihren Koffer gefunden.
+150,informal,p075,Ich habe deinen Mantel gefunden.
+151,formal,p075,Ich habe Ihren Mantel gefunden.
+152,informal,p076,Ich habe deinen Regenschirm gefunden.
+153,formal,p076,Ich habe Ihren Regenschirm gefunden.
+154,informal,p077,Ich habe deine Tasche gefunden.
+155,formal,p077,Ich habe Ihre Tasche gefunden.
+156,informal,p078,Ich habe deine Jacke gefunden.
+157,formal,p078,Ich habe Ihre Jacke gefunden.
+158,informal,p079,Ich habe deine Brille gefunden.
+159,formal,p079,Ich habe Ihre Brille gefunden.
+160,informal,p080,Ich habe deine Adresse gefunden.
+161,formal,p080,Ich habe Ihre Adresse gefunden.
+162,informal,p081,Ich habe deine Telefonnummer gefunden.
+163,formal,p081,Ich habe Ihre Telefonnummer gefunden.
+164,informal,p082,Ich habe deine Kamera gefunden.
+165,formal,p082,Ich habe Ihre Kamera gefunden.
+166,informal,p083,Ich habe deine Geldbörse gefunden.
+167,formal,p083,Ich habe Ihre Geldbörse gefunden.
+168,informal,p084,Ich habe deinen Hund gefunden.
+169,formal,p084,Ich habe Ihren Hund gefunden.
+170,informal,p085,Ich habe deine Katze gefunden.
+171,formal,p085,Ich habe Ihre Katze gefunden.
+172,informal,p086,Hast du mein Buch gesehen?
+173,formal,p086,Haben Sie mein Buch gesehen?
+174,informal,p087,Hast du mein Auto gesehen?
+175,formal,p087,Haben Sie mein Auto gesehen?
+176,informal,p088,Hast du mein Handy gesehen?
+177,formal,p088,Haben Sie mein Handy gesehen?
+178,informal,p089,Hast du mein Fahrrad gesehen?
+179,formal,p089,Haben Sie mein Fahrrad gesehen?
+180,informal,p090,Hast du mein Haus gesehen?
+181,formal,p090,Haben Sie mein Haus gesehen?
+182,informal,p091,Hast du meinen Schlüssel gesehen?
+183,formal,p091,Haben Sie meinen Schlüssel gesehen?
+184,informal,p092,Hast du meinen Pass gesehen?
+185,formal,p092,Haben Sie meinen Pass gesehen?
+186,informal,p093,Hast du meinen Koffer gesehen?
+187,formal,p093,Haben Sie meinen Koffer gesehen?
+188,informal,p094,Hast du meinen Mantel gesehen?
+189,formal,p094,Haben Sie meinen Mantel gesehen?
+190,informal,p095,Hast du meinen Regenschirm gesehen?
+191,formal,p095,Haben Sie meinen Regenschirm gesehen?
+192,informal,p096,Hast du meine Tasche gesehen?
+193,formal,p096,Haben Sie meine Tasche gesehen?
+194,informal,p097,Hast du meine Jacke gesehen?
+195,formal,p097,Haben Sie meine Jacke gesehen?
+196,informal,p098,Hast du meine Brille gesehen?
+197,formal,p098,Haben Sie meine Brille gesehen?
+198,informal,p099,Hast du meine Adresse gesehen?
+199,formal,p099,Haben Sie meine Adresse gesehen?
+200,informal,p100,Hast du meine Telefonnummer gesehen?
+201,formal,p100,Haben Sie meine Telefonnummer gesehen?
+202,informal,p101,Hast du meine Kamera gesehen?
+203,formal,p101,Haben Sie meine Kamera gesehen?
+204,informal,p102,Hast du meine Geldbörse gesehen?
+205,formal,p102,Haben Sie meine Geldbörse gesehen?
+206,informal,p103,Hast du meinen Hund gesehen?
+207,formal,p103,Haben Sie meinen Hund gesehen?
+208,informal,p104,Hast du meine Katze gesehen?
+209,formal,p104,Haben Sie meine Katze gesehen?
+210,informal,p105,Kannst du mir dein Buch leihen?
+211,formal,p105,Können Sie mir Ihr Buch leihen?
+212,informal,p106,Kannst du mir dein Auto leihen?
+213,formal,p106,Können Sie mir Ihr Auto leihen?
+214,informal,p107,Kannst du mir dein Handy leihen?
+215,formal,p107,Können Sie mir Ihr Handy leihen?
+216,informal,p108,Kannst du mir dein Fahrrad leihen?
+217,formal,p108,Können Sie mir Ihr Fahrrad leihen?
+218,informal,p109,Kannst du mir deinen Schlüssel leihen?
+219,formal,p109,Können Sie mir Ihren Schlüssel leihen?
+220,informal,p110,Kannst du mir deinen Koffer leihen?
+221,formal,p110,Können Sie mir Ihren Koffer leihen?
+222,informal,p111,Kannst du mir deinen Regenschirm leihen?
+223,formal,p111,Können Sie mir Ihren Regenschirm leihen?
+224,informal,p112,Kannst du mir deine Tasche leihen?
+225,formal,p112,Können Sie mir Ihre Tasche leihen?
+226,informal,p113,Kannst du mir deine Jacke leihen?
+227,formal,p113,Können Sie mir Ihre Jacke leihen?
+228,informal,p114,Kannst du mir deine Kamera leihen?
+229,formal,p114,Können Sie mir Ihre Kamera leihen?
+230,informal,p115,Möchtest du einen Kaffee?
+231,formal,p115,Möchten Sie einen Kaffee?
+232,informal,p116,Möchtest du ein Glas Wasser?
+233,formal,p116,Möchten Sie ein Glas Wasser?
+234,informal,p117,Möchtest du ein Stück Kuchen?
+235,formal,p117,Möchten Sie ein Stück Kuchen?
+236,informal,p118,Möchtest du eine Suppe?
+237,formal,p118,Möchten Sie eine Suppe?
+238,informal,p119,Möchtest du etwas essen?
+239,formal,p119,Möchten Sie etwas essen?
+240,informal,p120,Möchtest du einen Saft?
+241,formal,p120,Möchten Sie einen Saft?
+242,informal,p121,Möchtest du ein Bier?
+243,formal,p121,Möchten Sie ein Bier?
+244,informal,p122,Möchtest du noch etwas Brot?
+245,formal,p122,Möchten Sie noch etwas Brot?
+246,informal,p123,Möchtest du einen Platz am Fenster?
+247,formal,p123,Möchten Sie einen Platz am Fenster?
+248,informal,p124,Möchtest du eine Decke?
+249,formal,p124,Möchten Sie eine Decke?
+250,informal,p125,Wohnst du in Berlin?
+251,formal,p125,Wohnen Sie in Berlin?
+252,informal,p126,Wohnst du in Hamburg?
+253,formal,p126,Wohnen Sie in Hamburg?
+254,informal,p127,Wohnst du in München?
+255,formal,p127,Wohnen Sie in München?
+256,informal,p128,Wohnst du in Köln?
+257,formal,p128,Wohnen Sie in Köln?
+258,informal,p129,Wohnst du in Wien?
+259,formal,p129,Wohnen Sie in Wien?
+260,informal,p130,Wohnst du in Zürich?
+261,formal,p130,Wohnen Sie in Zürich?
+262,informal,p131,Wohnst du in Paris?
+263,formal,p131,Wohnen Sie in Paris?
+264,informal,p132,Wohnst du in London?
+265,formal,p132,Wohnen Sie in London?
+266,informal,p133,Wohnst du in Frankfurt?
+267,formal,p133,Wohnen Sie in Frankfurt?
+268,informal,p134,Wohnst du in Dresden?
+269,formal,p134,Wohnen Sie in Dresden?
+270,informal,p135,Kannst du schwimmen?
+271,formal,p135,Können Sie schwimmen?
+272,informal,p136,Kannst du kochen?
+273,formal,p136,Können Sie kochen?
+274,informal,p137,Kannst du Auto fahren?
+275,formal,p137,Können Sie Auto fahren?
+276,informal,p138,Kannst du Gitarre spielen?
+277,formal,p138,Können Sie Gitarre spielen?
+278,informal,p139,Kannst du tanzen?
+279,formal,p139,Können Sie tanzen?
+280,informal,p140,Kannst du singen?
+281,formal,p140,Können Sie singen?
+282,informal,p141,Kannst du Ski fahren?
+283,formal,p141,Können Sie Ski fahren?
+284,informal,p142,Kannst du programmieren?
+285,formal,p142,Können Sie programmieren?
+286,informal,p143,Kannst du reiten?
+287,formal,p143,Können Sie reiten?
+288,informal,p144,Kannst du malen?
+289,formal,p144,Können Sie malen?
+290,informal,p145,Gehst du heute ins Kino?
+291,formal,p145,Gehen Sie heute ins Kino?
+292,informal,p146,Gehst du heute ins Büro?
+293,formal,p146,Gehen Sie heute ins Büro?
+294,informal,p147,Gehst du heute zum Arzt?
+295,formal,p147,Gehen Sie heute zum Arzt?
+296,informal,p148,Gehst du heute einkaufen?
+297,formal,p148,Gehen Sie heute einkaufen?
+298,informal,p149,Gehst du heute in die Stadt?
+299,formal,p149,Gehen Sie heute in die Stadt?
+300,informal,p150,Gehst du heute zur Arbeit?
+301,formal,p150,Gehen Sie heute zur Arbeit?
+302,informal,p151,Gehst du heute in den Park?
+303,formal,p151,Gehen Sie heute in den Park?
+304,informal,p152,Gehst du heute zur Bank?
+305,formal,p152,Gehen Sie heute zur Bank?
+306,informal,p153,Gehst du heute zum Bahnhof?
+307,formal,p153,Gehen Sie heute zum Bahnhof?
+308,informal,p154,Gehst du heute ins Theater?
+309,formal,p154,Gehen Sie heute ins Theater?
+310,informal,p155,Ich sehe dich morgen um acht Uhr.
+311,formal,p155,Ich sehe Sie morgen um acht Uhr.
+312,informal,p156,Ich sehe dich morgen um neun Uhr.
+313,formal,p156,Ich sehe Sie morgen um neun Uhr.
+314,informal,p157,Ich sehe dich morgen um zehn Uhr.
+315,formal,p157,Ich sehe Sie morgen um zehn Uhr.
+316,informal,p158,Ich sehe dich morgen um elf Uhr.
+317,formal,p158,Ich sehe Sie morgen um elf Uhr.
+318,informal,p159,Ich sehe dich morgen um zwölf Uhr.
+319,formal,p159,Ich sehe Sie morgen um zwölf Uhr.
+320,informal,p160,Ich sehe dich morgen um drei Uhr.
+321,formal,p160,Ich sehe Sie morgen um drei Uhr.
+322,informal,p161,Ich sehe dich morgen um vier Uhr.
+323,formal,p161,Ich sehe Sie morgen um vier Uhr.
+324,informal,p162,Ich sehe dich morgen um fünf Uhr.
+325,formal,p162,Ich sehe Sie morgen um fünf Uhr.
+326,informal,p163,Wie findest du das Essen?
+327,formal,p163,Wie finden Sie das Essen?
+328,informal,p164,Wie findest du den Film?
+329,formal,p164,Wie finden Sie den Film?
+330,informal,p165,Wie findest du das Hotel?
+331,formal,p165,Wie finden Sie das Hotel?
+332,informal,p166,Wie findest du die Stadt?
+333,formal,p166,Wie finden Sie die Stadt?
+334,informal,p167,Wie findest du das Wetter?
+335,formal,p167,Wie finden Sie das Wetter?
+336,informal,p168,Wie findest du die Musik?
+337,formal,p168,Wie finden Sie die Musik?
+338,informal,p169,Wie findest du die Wohnung?
+339,formal,p169,Wie finden Sie die Wohnung?
+340,informal,p170,Wie findest du das Konzert?
+341,formal,p170,Wie finden Sie das Konzert?
+342,informal,p171,Wie findest du den Kaffee?
+343,formal,p171,Wie finden Sie den Kaffee?
+344,informal,p172,Wie findest du die Ausstellung?
+345,formal,p172,Wie finden Sie die Ausstellung?
+346,informal,p173,Brauchst du einen Stift?
+347,formal,p173,Brauchen Sie einen Stift?
+348,informal,p174,Brauchst du ein Taxi?
+349,formal,p174,Brauchen Sie ein Taxi?
+350,informal,p175,Brauchst du mehr Zeit?
+351,formal,p175,Brauchen Sie mehr Zeit?
+352,informal,p176,Brauchst du einen Arzt?
+353,formal,p176,Brauchen Sie einen Arzt?
+354,informal,p177,Brauchst du eine Pause?
+355,formal,p177,Brauchen Sie eine Pause?
+356,informal,p178,Brauchst du einen Schirm?
+357,formal,p178,Brauchen Sie einen Schirm?
+358,informal,p179,Brauchst du Geld?
+359,formal,p179,Brauchen Sie Geld?
+360,informal,p180,Brauchst du eine Quittung?
+361,formal,p180,Brauchen Sie eine Quittung?
+362,informal,p181,Brauchst du einen Termin?
+363,formal,p181,Brauchen Sie einen Termin?
+364,informal,p182,Ich bringe dir einen Kaffee mit.
+365,formal,p182,Ich bringe Ihnen einen Kaffee mit.
+366,informal,p183,Ich bringe dir das Buch mit.
+367,formal,p183,Ich bringe Ihnen das Buch mit.
+368,informal,p184,Ich bringe dir die Unterlagen mit.
+369,formal,p184,Ich bringe Ihnen die Unterlagen mit.
+370,informal,p185,Ich bringe dir ein Geschenk mit.
+371,formal,p185,Ich bringe Ihnen ein Geschenk mit.
+372,informal,p186,Ich bringe dir die Zeitung mit.
+373,formal,p186,Ich bringe Ihnen die Zeitung mit.
+374,informal,p187,Ich bringe dir etwas zu essen mit.
+375,formal,p187,Ich bringe Ihnen etwas zu essen mit.
+376,informal,p188,Ich bringe dir die Schlüssel mit.
+377,formal,p188,Ich bringe Ihnen die Schlüssel mit.
+378,informal,p189,Ich bringe dir Blumen mit.
+379,formal,p189,Ich bringe Ihnen Blumen mit.
+380,informal,p190,Spielst du Tennis?
+381,formal,p190,Spielen Sie Tennis?
+382,informal,p191,Spielst du Fußball?
+383,formal,p191,Spielen Sie Fußball?
+384,informal,p192,Spielst du Schach?
+385,formal,p192,Spielen Sie Schach?
+386,informal,p193,Spielst du Klavier?
+387,formal,p193,Spielen Sie Klavier?
+388,informal,p194,Spielst du Karten?
+389,formal,p194,Spielen Sie Karten?
+390,informal,p195,Spielst du Golf?
+391,formal,p195,Spielen Sie Golf?
+392,informal,p196,Spielst du Volleyball?
+393,formal,p196,Spielen Sie Volleyball?
+394,informal,p197,Spielst du Basketball?
+395,formal,p197,Spielen Sie Basketball?

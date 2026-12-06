@@ -17,6 +17,8 @@ simalign
 openai>=1.0
 python-dotenv
 unbabel-comet>=2.2     # COMET scores; pins numpy<2, so best kept in its own venv
+setuptools<81          # old torchmetrics (pulled in by COMET) imports pkg_resources
+pyarrow==21.*            # 22+ needs numpy 2 (COMET forbids it); datasets 5 needs >=21
 
 # RQ3: open-weight LLM scripts (rq3/*_logit_activation.py)
 transformers
